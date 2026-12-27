@@ -1,0 +1,52 @@
+name: Dung video bao gia
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      data_file:
+        description: "File du lieu trong data/ (vd data/nguon-done-2027-01.json)"
+        required: true
+        default: "data/nguon-done-2027-01.json"
+  schedule:
+    - cron: "0 1 1 * *"
+  repository_dispatch:
+    types: [new-bao-gia]
+
+concurrency:
+  group: dung-video-bao-gia
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Cai ffmpeg va font tieng Viet
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-noto-core
+
+      - name: Cai thu vien Python
+        run: pip install -r requirements.txt
+
+      - name: Dung video bao gia
+        run: python render.py "${{ inputs.data_file || 'data/nguon-done-2027-01.json' }}"
+
+      - name: Luu video dau ra
+        uses: actions/upload-artifact@v4
+        with:
+          name: video-bao-gia
+          path: |
+            output/video-bao-gia.mp4
+            output/thumbnail.png
+            output/mo-ta.txt
+          retention-days: 30
