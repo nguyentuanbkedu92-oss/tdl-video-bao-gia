@@ -1,0 +1,199 @@
+#!/usr/bin/env python3
+"""He video bao gia TDL - tu chay tren GitHub Actions, khong phu thuoc Muse.
+
+Dau vao: file JSON trong data/ (danh muc, thang, rows gia ban, kich ban giong doc).
+Dau ra: output/video-bao-gia.mp4 + thumbnail.png + mo-ta.txt
+
+Giong doc giong he lam video anh: edge-tts HoaiMy/NamMinh thu lai 3 lan,
+hong thi tu chuyen Piper tieng Viet chay ngay tren may GitHub (khong key, 0 dong).
+"""
+import asyncio
+import json
+import os
+import subprocess
+import sys
+
+from PIL import Image, ImageDraw, ImageFont
+
+W, H = 1920, 1080
+NAVY, ORANGE, WHITE, LIGHT = (10, 32, 64), (245, 124, 0), (255, 255, 255), (203, 220, 245)
+ROW_A, ROW_B, DARK = (255, 255, 255), (232, 240, 252), (18, 32, 54)
+ZALO = "0986474671"
+GIONG = ["vi-VN-HoaiMyNeural", "vi-VN-NamMinhNeural"]  # giong he lam video anh
+PIPER_VOICE = "vi_VN-vais1000-medium"
+
+FONT_CANDIDATES_BOLD = [
+    "/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf",
+    "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+]
+FONT_CANDIDATES_REG = [
+    "/usr/share/fonts/truetype/noto/NotoSans-Regular.ttf",
+    "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+]
+
+
+def font_path(cands):
+    for p in cands:
+        if os.path.exists(p):
+            return p
+    raise RuntimeError("khong tim thay font tieng Viet")
+
+
+def font(size, bold=True):
+    return ImageFont.truetype(
+        font_path(FONT_CANDIDATES_BOLD if bold else FONT_CANDIDATES_REG), size)
+
+
+def base():
+    img = Image.new("RGB", (W, H), NAVY)
+    d = ImageDraw.Draw(img)
+    d.rectangle([0, 0, W, 118], fill=WHITE)
+    d.rectangle([0, 118, W, 128], fill=ORANGE)
+    d.text((70, 22), "THÀNH ĐẠT LED - TDL", font=font(52), fill=NAVY)
+    d.text((70, 78), "Bừng sáng không gian", font=font(26, False), fill=(90, 110, 140))
+    t, f = f"Zalo/Hotline: {ZALO}", font(46)
+    d.text((W - 70 - d.textlength(t, font=f), 34), t, font=f, fill=ORANGE)
+    d.rectangle([0, H - 26, W, H], fill=ORANGE)
+    return img, d
+
+
+def center(d, y, text, size, fill=WHITE, bold=True):
+    f = font(size, bold)
+    d.text(((W - d.textlength(text, font=f)) / 2, y), text, font=f, fill=fill)
+
+
+def make_slides(data, outdir):
+    rows = data["rows"]
+    slides = []
+    img, d = base()
+    center(d, 240, f"BẢNG GIÁ {data['danh_muc'].upper()}", 118)
+    center(d, 385, f"Tháng {data['thang']}", 92, fill=ORANGE)
+    center(d, 525, f"{len(rows)} mã phổ biến  •  {rows[0]['cong_suat']} – {rows[-1]['cong_suat']}",
+           56, fill=LIGHT, bold=False)
+    center(d, 640, f"Giá bán đang hiện trên web  {data['nguon_gia']}", 44, bold=False)
+    center(d, 760, "Xem bảng giá trên màn hình — cần mã nào chụp lại gửi Zalo",
+           46, fill=LIGHT, bold=False)
+    p = os.path.join(outdir, "slide1.png"); img.save(p); slides.append(p)
+    img.save(os.path.join(outdir, "thumbnail.png"))
+
+    pages = [rows[i:i + 5] for i in range(0, len(rows), 5)]
+    for pi, page in enumerate(pages):
+        img, d = base()
+        d.text((70, 150), f"{data['danh_muc']} {page[0]['cong_suat']} – {page[-1]['cong_suat']}",
+               font=font(62), fill=WHITE)
+        x0, x1, y = 70, W - 70, 258
+        d.rounded_rectangle([x0, y, x1, y + 78], radius=16, fill=ORANGE)
+        for cx, label in [(x0 + 40, "CÔNG SUẤT"), (x0 + 470, "MÃ NGUỒN"), (x1 - 430, "GIÁ BÁN")]:
+            d.text((cx, y + 14), label, font=font(42), fill=WHITE)
+        y += 92
+        for i, r in enumerate(page):
+            d.rounded_rectangle([x0, y, x1, y + 92], radius=14,
+                                fill=ROW_A if i % 2 == 0 else ROW_B)
+            d.text((x0 + 40, y + 20), r["cong_suat"], font=font(50), fill=DARK)
+            d.text((x0 + 470, y + 22), r["ma"], font=font(46), fill=DARK)
+            f = font(54)
+            d.text((x1 - 40 - d.textlength(r["gia"], font=f), y + 16), r["gia"],
+                   font=f, fill=ORANGE)
+            y += 104
+        note = ("Chọn đúng dòng điện + điện áp ra theo chip LED, không chỉ nhìn công suất"
+                if pi == 0 else
+                "Kiểm tra tương thích + tồn kho trước khi đặt hàng")
+        center(d, y + 18, note, 40, fill=LIGHT, bold=False)
+        p = os.path.join(outdir, f"slide{pi + 2}.png"); img.save(p); slides.append(p)
+
+    img, d = base()
+    center(d, 210, "CHỐT GIÁ NHANH QUA ZALO", 84)
+    lines = [f"Giá bán hiện trên web ngày {data['ngay_gia']}",
+             "Mua số lượng / mua sỉ: nhắn Zalo để báo giá riêng",
+             "Kiểm tra tồn kho + tương thích dòng/áp trước khi chốt"]
+    y = 380
+    for line in lines:
+        center(d, y, "•  " + line, 50, fill=LIGHT, bold=False)
+        y += 92
+    d.rounded_rectangle([W / 2 - 560, 700, W / 2 + 560, 860], radius=28, fill=ORANGE)
+    center(d, 728, f"Zalo: {ZALO}", 84)
+    center(d, 905, "Chụp màn hình mã cần mua gửi kèm số lượng", 44, bold=False)
+    p = os.path.join(outdir, f"slide{len(slides) + 1}.png"); img.save(p); slides.append(p)
+    return slides
+
+
+async def _edge(text, path, voice):
+    import edge_tts
+    await edge_tts.Communicate(text, voice).save(path)
+
+
+def voice_piper(text, path):
+    subprocess.run([sys.executable, "-m", "piper.download_voices", PIPER_VOICE],
+                   check=True, capture_output=True)
+    wav = path.rsplit(".", 1)[0] + ".wav"
+    subprocess.run([sys.executable, "-m", "piper", "-m", PIPER_VOICE, "-f", wav],
+                   input=text.encode(), check=True, capture_output=True)
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", wav, "-ar", "48000", path],
+                   check=True)
+    return "piper"
+
+
+def make_voice(text, path, idx):
+    """Edge-tts nhu he video anh, hong thi Piper. Tra ve ten giong da dung."""
+    for lan in range(3):
+        voice = GIONG[(idx + lan) % len(GIONG)]
+        try:
+            asyncio.run(_edge(text, path, voice))
+            if os.path.getsize(path) > 1000:
+                return voice
+        except Exception as e:  # noqa: BLE001
+            print(f"[tts] {voice} loi lan {lan + 1}: {e}", flush=True)
+    print("[tts] edge-tts hong, chuyen Piper", flush=True)
+    return voice_piper(text, path)
+
+
+def duration(path):
+    out = subprocess.check_output(
+        ["ffprobe", "-v", "error", "-show_entries", "format=duration",
+         "-of", "csv=p=0", path])
+    return float(out)
+
+
+def main():
+    data_file = sys.argv[1] if len(sys.argv) > 1 else "data/nguon-done-2027-01.json"
+    with open(data_file, encoding="utf-8") as f:
+        data = json.load(f)
+    outdir = "output"
+    os.makedirs(outdir, exist_ok=True)
+    slides = make_slides(data, outdir)
+    scripts = data["giong_doc"]
+    assert len(scripts) == len(slides), "so doan giong doc phai bang so slide"
+
+    segs, voices_used = [], []
+    for i, (slide, text) in enumerate(zip(slides, scripts), 1):
+        audio = os.path.join(outdir, f"voice{i}.mp3")
+        voices_used.append(make_voice(text, audio, i))
+        seg = os.path.join(outdir, f"seg{i}.mp4")
+        subprocess.run(
+            ["ffmpeg", "-y", "-v", "error", "-loop", "1", "-framerate", "30",
+             "-i", slide, "-i", audio, "-filter_complex", "[1:a]apad[a]",
+             "-map", "0:v", "-map", "[a]", "-t", str(duration(audio) + 0.8),
+             "-c:v", "libx264", "-pix_fmt", "yuv420p", "-r", "30",
+             "-c:a", "aac", "-b:a", "160k", "-ar", "48000", seg], check=True)
+        segs.append(seg)
+
+    concat = os.path.join(outdir, "concat.txt")
+    with open(concat, "w", encoding="utf-8") as f:
+        f.write("".join(f"file '{os.path.basename(s)}'\n" for s in segs))
+    video = os.path.join(outdir, "video-bao-gia.mp4")
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0",
+                    "-i", concat, "-c", "copy", video], check=True)
+
+    credit = ("\nGiọng đọc: Piper vi_VN-vais1000-medium (VAIS-1000, CC BY 4.0)."
+              if "piper" in voices_used else "")
+    with open(os.path.join(outdir, "mo-ta.txt"), "w", encoding="utf-8") as f:
+        f.write(f"{data['tieu_de_video']}\n\n"
+                f"Bảng giá {data['danh_muc']} tháng {data['thang']} tại Thành Đạt LED. "
+                f"Giá bán hiện trên web {data['nguon_gia']} ngày {data['ngay_gia']}. "
+                f"Mua số lượng/mua sỉ nhắn Zalo {ZALO} để báo giá riêng và kiểm tra tồn kho."
+                f"{credit}\n")
+    print(f"DONE {video} {duration(video):.1f}s giong={voices_used}")
+
+
+if __name__ == "__main__":
+    main()
