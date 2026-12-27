@@ -154,6 +154,23 @@ def duration(path):
     return float(out)
 
 
+def make_title(data):
+    """Bao gia <danh muc> thang <m>/<nam> | <ma trong tam>, toi da 100 ky tu."""
+    prefix = f"Báo giá {data['danh_muc']} tháng {data['thang']} | "
+    rows = data["rows"]
+    order = []
+    for i in (0, len(rows) // 3, 2 * len(rows) // 3, len(rows) - 1):
+        if i not in order:
+            order.append(i)
+    order += [i for i in range(len(rows)) if i not in order]
+    chosen = []
+    for i in order:
+        cand = prefix + ", ".join(chosen + [rows[i]["ma"]])
+        if len(cand) <= 100:
+            chosen.append(rows[i]["ma"])
+    return prefix + ", ".join(chosen)
+
+
 def generic_scripts(data, n_slides):
     rows = data["rows"]
     scripts = [
@@ -178,8 +195,9 @@ def main():
     data_file = sys.argv[1] if len(sys.argv) > 1 else "data/nguon-done-2027-01.json"
     with open(data_file, encoding="utf-8") as f:
         data = json.load(f)
-    data.setdefault("tieu_de_video",
-                    f"Bảng giá {data['danh_muc']} tháng {data['thang']} — Thành Đạt LED")
+    if not data.get("tieu_de_video"):
+        data["tieu_de_video"] = make_title(data)
+    assert len(data["tieu_de_video"]) <= 100, "tieu de YouTube vuot 100 ky tu"
     outdir = "output"
     os.makedirs(outdir, exist_ok=True)
     slides = make_slides(data, outdir)
@@ -209,12 +227,17 @@ def main():
 
     credit = ("\nGiọng đọc: Piper vi_VN-vais1000-medium (VAIS-1000, CC BY 4.0)."
               if "piper" in voices_used else "")
+    bang = "\n".join(f"- {r['cong_suat']} {r['ma']}: {r['gia']}" for r in data["rows"])
+    mo_ta = (f"Báo giá {data['danh_muc']} tháng {data['thang']} tại Thành Đạt LED.\n"
+             f"Giá bán hiện trên web {data['nguon_gia']} ngày {data['ngay_gia']}.\n\n"
+             f"BẢNG GIÁ ĐẦY ĐỦ:\n{bang}\n\n"
+             f"Mua số lượng/mua sỉ nhắn Zalo {ZALO} để báo giá riêng và kiểm tra tồn kho. "
+             "Kiểm tra tương thích thông số trước khi đặt hàng.")
+    ghim = (f"Báo giá {data['danh_muc']} tháng {data['thang']} — đủ mã:\n{bang}\n"
+            f"Chụp màn hình mã cần mua gửi Zalo {ZALO} kèm số lượng để chốt giá.")
     with open(os.path.join(outdir, "mo-ta.txt"), "w", encoding="utf-8") as f:
-        f.write(f"{data['tieu_de_video']}\n\n"
-                f"Bảng giá {data['danh_muc']} tháng {data['thang']} tại Thành Đạt LED. "
-                f"Giá bán hiện trên web {data['nguon_gia']} ngày {data['ngay_gia']}. "
-                f"Mua số lượng/mua sỉ nhắn Zalo {ZALO} để báo giá riêng và kiểm tra tồn kho."
-                f"{credit}\n")
+        f.write(f"TIÊU ĐỀ:\n{data['tieu_de_video']}\n\nMÔ TẢ:\n{mo_ta}{credit}\n\n"
+                f"BÌNH LUẬN GHIM:\n{ghim}\n")
     print(f"DONE {video} {duration(video):.1f}s giong={voices_used}")
 
 

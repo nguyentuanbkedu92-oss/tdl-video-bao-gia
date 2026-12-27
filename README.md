@@ -20,3 +20,9 @@ Mỗi video là một file JSON trong thư mục `data/`: danh mục, tháng, ng
 - Workflow này tự lấy job chờ mỗi 15 phút (`queue_runner.py`, xác thực OIDC GitHub, không secret), dựng video, ghi trạng thái Chờ dựng/Đang dựng/Xong/Lỗi + link lượt chạy về hàng đợi; trạng thái hiện ngay trong app.
 - Sheet sổ ghi **TDL_VIDEO_BAO_GIA**: https://docs.google.com/spreadsheets/d/1bmbS_uBoVXVGCXJy8ZtE6W-MhZbU871KY-qd9YLpFvI/edit — Apps Script trong `apps-script/Code.gs` đồng bộ hàng đợi về Sheet mỗi 5 phút sau khi cài một lần (Extensions → Apps Script → dán code → chạy `caiDongBo` → cấp quyền).
 - Video xong tải ở Artifacts `video-bao-gia` của lượt chạy. Chưa tự đăng YouTube.
+
+## Lưu Google Drive + tiêu đề phủ mã
+
+Video dựng xong tự upload MP4 + thumbnail + mo-ta.txt lên Drive thư mục `Video đầu ra/Video Báo Giá/<danh mục>-<tháng>/` như hệ làm video ảnh, link Drive ghi về hàng đợi/Sheet và hiện trong TDL App; Artifacts chỉ là bản phụ. Cần 3 secret trong repo Settings → Secrets and variables → Actions: `OAUTH_CLIENT_ID`, `OAUTH_CLIENT_SECRET`, `OAUTH_REFRESH_TOKEN` (cùng bộ OAuth Drive hệ video ảnh, Tuấn tự điền, không gửi qua chat). Chưa có secret thì video vẫn dựng và nằm Artifacts, trạng thái ghi rõ chưa lưu Drive.
+
+Tiêu đề YouTube tự sinh `Báo giá <danh mục> tháng <m>/<năm> | <mã trọng tâm>` tối đa 100 ký tự, Tuấn sửa tay trong app. Mô tả + bình luận ghim trong mo-ta.txt liệt kê đủ toàn bộ mã kèm công suất và giá.

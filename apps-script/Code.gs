@@ -25,7 +25,7 @@ function dongBo() {
       return r.cong_suat + '|' + r.ma + '|' + r.gia;
     }).join('\n');
     var row = [job.id, job.danh_muc, job.thang, job.ngay_gia, job.nguon_gia,
-      bang, job.status, job.run_url || '',
+      bang, job.status, job.drive_url || job.run_url || '',
       Utilities.formatDate(new Date(job.updatedAt), 'Asia/Ho_Chi_Minh', 'dd/MM/yyyy HH:mm'),
       job.note || ''];
     if (rowById[job.id]) sh.getRange(rowById[job.id], 1, 1, 10).setValues([row]);

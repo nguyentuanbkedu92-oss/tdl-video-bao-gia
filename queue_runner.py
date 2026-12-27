@@ -44,7 +44,7 @@ def main():
         return 0
     print(f"Job {job['id']}: {job['danh_muc']} thang {job['thang']}")
     data = {k: job.get(k, "") for k in
-            ("danh_muc", "thang", "ngay_gia", "nguon_gia", "rows")}
+            ("danh_muc", "thang", "ngay_gia", "nguon_gia", "rows", "tieu_de_video")}
     with open("data/job.json", "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False)
     try:
@@ -53,8 +53,16 @@ def main():
         api("update", {"id": job["id"], "status": "Lỗi", "run_url": RUN_URL,
                        "note": f"Dung video loi: {e}"[:300]}, token)
         raise
+    from drive_upload import upload_video
+    drive_url = None
+    try:
+        drive_url = upload_video(job)
+    except Exception as e:  # noqa: BLE001
+        print(f"[drive] Upload loi: {e}")
     api("update", {"id": job["id"], "status": "Xong", "run_url": RUN_URL,
-                   "note": "Video o Artifacts video-bao-gia cua luot chay"}, token)
+                   "drive_url": drive_url or "",
+                   "note": ("Video da luu Drive, san sang nap YouTube" if drive_url
+                            else "Video o Artifacts; chua co secret OAuth Drive de luu Drive")}, token)
     print(f"DONE job {job['id']}")
     return 0
 
