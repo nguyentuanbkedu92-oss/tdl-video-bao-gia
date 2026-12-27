@@ -14,6 +14,9 @@ Lịch tự động đã cài: **08:00 ngày 1 hằng tháng** tự dựng lại
 
 Mỗi video là một file JSON trong thư mục `data/`: danh mục, tháng, ngày lấy giá, nguồn giá web, các dòng `cong_suat`/`ma`/`gia` (chỉ giá bán công khai, tuyệt đối không đưa giá nhập, tên/mã nhà cung cấp hay chiết khấu nhà cung cấp vào đây) và `giong_doc` gồm 4 đoạn: mở đầu, trang giá 1, trang giá 2, chốt Zalo. Mã nào web để "Liên hệ báo giá" thì bỏ khỏi bảng hoặc ghi giá là "Liên hệ báo giá", không bịa số.
 
-## Bước nối tiếp theo
+## Hàng đợi Sheet + nút bấm TDL App
 
-Nối Sheet hàng đợi + nút bấm trong TDL App (module Làm video, mục Video báo giá): Tuấn chọn danh mục/tháng, xem trước bảng giá, bấm Tạo video là Apps Script gửi sự kiện `new-bao-gia` cho workflow này, video xong nạp vào hàng đợi YouTube kênh sẵn có. Code dựng video giữ nguyên, không phụ thuộc Muse.
+- TDL App (tdl-app.pages.dev) module **Làm video → Video báo giá**: chọn danh mục/tháng, xem trước/sửa bảng giá, bấm **Tạo video báo giá**. Job vào hàng đợi `/bao-gia-api` (PIN vỏ app), chống trùng danh mục-tháng.
+- Workflow này tự lấy job chờ mỗi 15 phút (`queue_runner.py`, xác thực OIDC GitHub, không secret), dựng video, ghi trạng thái Chờ dựng/Đang dựng/Xong/Lỗi + link lượt chạy về hàng đợi; trạng thái hiện ngay trong app.
+- Sheet sổ ghi **TDL_VIDEO_BAO_GIA**: https://docs.google.com/spreadsheets/d/1bmbS_uBoVXVGCXJy8ZtE6W-MhZbU871KY-qd9YLpFvI/edit — Apps Script trong `apps-script/Code.gs` đồng bộ hàng đợi về Sheet mỗi 5 phút sau khi cài một lần (Extensions → Apps Script → dán code → chạy `caiDongBo` → cấp quyền).
+- Video xong tải ở Artifacts `video-bao-gia` của lượt chạy. Chưa tự đăng YouTube.

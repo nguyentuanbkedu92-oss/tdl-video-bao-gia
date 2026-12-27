@@ -154,15 +154,38 @@ def duration(path):
     return float(out)
 
 
+def generic_scripts(data, n_slides):
+    rows = data["rows"]
+    scripts = [
+        f"Thành Đạt LED báo giá {data['danh_muc']} tháng {data['thang']}. "
+        f"{len(rows)} mã phổ biến từ {rows[0]['cong_suat']} đến {rows[-1]['cong_suat']}, "
+        "giá bán đang hiện trên website. Anh em xem bảng giá trên màn hình, "
+        "cần mã nào chụp lại gửi Zalo."]
+    pages = [rows[i:i + 5] for i in range(0, len(rows), 5)]
+    for page in pages:
+        scripts.append(
+            f"Nhóm {page[0]['cong_suat']} đến {page[-1]['cong_suat']}. "
+            "Giá từng mã hiện rõ trên màn hình. Lưu ý chọn đúng thông số "
+            "theo nhu cầu thực tế, không chỉ nhìn công suất.")
+    scripts.append(
+        f"Giá trên là giá bán hiện trên web ngày {data.get('ngay_gia', '')}. "
+        "Mua số lượng hoặc mua sỉ, nhắn Zalo không chín tám sáu, bốn bảy bốn, "
+        "sáu bảy một để Thành Đạt báo giá riêng và kiểm tra tồn kho trước khi chốt.")
+    return scripts[:n_slides]
+
+
 def main():
     data_file = sys.argv[1] if len(sys.argv) > 1 else "data/nguon-done-2027-01.json"
     with open(data_file, encoding="utf-8") as f:
         data = json.load(f)
+    data.setdefault("tieu_de_video",
+                    f"Bảng giá {data['danh_muc']} tháng {data['thang']} — Thành Đạt LED")
     outdir = "output"
     os.makedirs(outdir, exist_ok=True)
     slides = make_slides(data, outdir)
-    scripts = data["giong_doc"]
-    assert len(scripts) == len(slides), "so doan giong doc phai bang so slide"
+    scripts = data.get("giong_doc") or []
+    if len(scripts) != len(slides):
+        scripts = generic_scripts(data, len(slides))
 
     segs, voices_used = [], []
     for i, (slide, text) in enumerate(zip(slides, scripts), 1):
