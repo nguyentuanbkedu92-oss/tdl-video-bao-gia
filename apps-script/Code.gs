@@ -89,7 +89,28 @@ function dongBo() {
     if (job.status === 'Xong') tomTat.push(job.id + ': ' +
       (linkDrive ? (job._thong_bao || 'đã lưu Drive') : 'CHƯA lưu Drive — ' + (job._loi_drive || 'chưa rõ lỗi')));
   });
+  var don = quetDonR2();
+  if (don) tomTat.push(don);
   return tomTat.length ? tomTat.join('\n') : 'Chưa có job Xong nào cần lưu Drive.';
+}
+
+// Quet don R2 tam sau moi lan dong bo (trigger 5 phut + menu): API chi
+// xoa output cua job DA co link Drive that, chua luu Drive giu nguyen.
+function quetDonR2() {
+  try {
+    var res = UrlFetchApp.fetch('https://tdl-app.pages.dev/bao-gia-api', {
+      method: 'post', contentType: 'application/json', muteHttpExceptions: true,
+      headers: { Authorization: 'Bearer ' +
+        (ScriptApp.getIdentityToken() || ScriptApp.getOAuthToken()) },
+      payload: JSON.stringify({ action: 'cleanup-r2' })
+    });
+    if (res.getResponseCode() !== 200)
+      return 'Quét dọn R2 chưa chạy: HTTP ' + res.getResponseCode() + ' ' +
+        String(res.getContentText() || '').slice(0, 150);
+    var d = JSON.parse(res.getContentText());
+    return 'Quét dọn R2: đã xóa ' + (d.cleaned || 0) +
+      ' video tạm đã lưu Drive, giữ ' + (d.kept || 0) + ' chưa lưu Drive.';
+  } catch (e) { return 'Quét dọn R2 lỗi: ' + e.message; }
 }
 
 // ===== Buoc cuoi tu dong: luu Drive + kho + phan bo, khong can Muse =====

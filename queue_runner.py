@@ -70,8 +70,19 @@ def run_one(token):
     return True
 
 
+def cleanup_r2(token):
+    # Quet don R2 tam: API chi xoa job DA co link Drive that, job chua
+    # luu Drive giu nguyen. Loi quet khong chan dung video.
+    try:
+        r = api("cleanup-r2", {}, token)
+        print(f"[cleanup-r2] da xoa {r.get('cleaned', 0)}, giu {r.get('kept', 0)}")
+    except Exception as e:  # noqa: BLE001
+        print(f"[cleanup-r2] loi: {e}")
+
+
 def main():
     token = oidc_token()
+    cleanup_r2(token)
     done = 0
     # Tao ca thang: xu ly tuan tu toi da 32 job trong mot luot (4 video x
     # 8 danh muc), loi 1 job
@@ -80,6 +91,7 @@ def main():
         if not run_one(token):
             break
         done += 1
+    cleanup_r2(token)
     print(f"Da xu ly {done} job trong luot nay.")
     return 0
 
