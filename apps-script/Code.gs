@@ -159,7 +159,7 @@ function luuDriveTuR2(job) {
   for (var i = 0; i < kinds.length; i++) {
     // Id job goc co chu hoa (BG-...) con file R2 luu thuong: ha thuong
     // id trong URL, tranh endpoint tra 400 id/kind khong hop le.
-    var url = base.replace(/kind=[a-z]+/i, 'kind=' + kinds[i][0])
+    var url = (base.replace(/kind=[a-z]+/i, 'kind=' + kinds[i][0]) + '&cb=' + Date.now())
       .replace(/([?&]id=)([^&]+)/, function (m, p, v) {
         return p + encodeURIComponent(decodeURIComponent(v).toLowerCase());
       });
@@ -168,13 +168,14 @@ function luuDriveTuR2(job) {
       followRedirects: true, validateHttpsCertificates: true,
       headers: { 'User-Agent': 'Mozilla/5.0 TDL-Video-Bao-Gia' } });
     if (res.getResponseCode() !== 200) {
+      url = url.replace(/([?&]cb=)[^&]+/, '$1' + Date.now() + '-2');
       res = UrlFetchApp.fetch(url, { muteHttpExceptions: true,
         followRedirects: true, validateHttpsCertificates: true });
     }
     var code = res.getResponseCode();
     if (code !== 200) {
       loi.push(kinds[i][0] + ' HTTP ' + code + ' ' +
-        String(res.getContentText() || '').slice(0, 120));
+        String(res.getContentText() || '').slice(0, 120) + ' URL=' + url);
       continue;
     }
     files[kinds[i][0]] = luuFileDrive(folder, kinds[i][1], res.getBlob());
