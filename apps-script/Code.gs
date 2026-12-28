@@ -192,13 +192,26 @@ function luuDriveTuR2(job) {
 // luong). Xac thuc bang Google ID token cua chu tai khoan; loi xac nhan
 // khong lam hong viec luu Drive, lan dong bo sau thu lai.
 function xacNhanDaLuuDrive(job, driveUrl) {
+  // Ghi ket qua THAT vao ghi chu HANG_DOI (qua job._thong_bao), khong
+  // nuot loi: xoa duoc R2 thi ghi da xoa, khong thi ghi HTTP + ly do API
+  // tra ve de lan dong bo sau thu lai va Tuan/Muse thay ro diem ket.
+  var ketQua;
   try {
-    UrlFetchApp.fetch('https://tdl-app.pages.dev/bao-gia-api', {
+    var res = UrlFetchApp.fetch('https://tdl-app.pages.dev/bao-gia-api', {
       method: 'post', contentType: 'application/json', muteHttpExceptions: true,
       headers: { Authorization: 'Bearer ' + ScriptApp.getIdentityToken() },
       payload: JSON.stringify({ action: 'confirm-drive-saved', id: job.id, drive_url: driveUrl })
     });
-  } catch (e) { /* giu R2, lan sau xac nhan lai */ }
+    var code = res.getResponseCode();
+    var body = String(res.getContentText() || '').slice(0, 200);
+    ketQua = code === 200
+      ? 'Đã xóa bản tạm R2 (0 phí dung lượng).'
+      : 'CHƯA xóa R2 tạm: HTTP ' + code + ' ' + body + ' (lần đồng bộ sau tự thử lại)';
+  } catch (e) {
+    ketQua = 'CHƯA xóa R2 tạm: lỗi gọi API ' + e.message + ' (lần đồng bộ sau tự thử lại)';
+  }
+  job._thong_bao = (job._thong_bao ? job._thong_bao + ' ' : '') + ketQua;
+  return ketQua;
 }
 
 function napKhoVaPhanBo(job) {
@@ -285,7 +298,7 @@ function napKhoVaPhanBo(job) {
       map[0], ngay, '', '', '', 'TDL_VIDEO_BAO_GIA']);
   }
   job._thong_bao = 'Đã lưu Drive + ghi kho + nạp NGUON_DAI ' + map[1] +
-    ' (kênh tự lấy theo khung), đã xác nhận xóa bản tạm R2.';
+    ' (kênh tự lấy theo khung).';
   xacNhanDaLuuDrive(job, driveUrl);
   return driveUrl;
 }
