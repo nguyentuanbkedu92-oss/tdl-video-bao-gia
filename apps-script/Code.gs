@@ -21,13 +21,15 @@ function onOpen() {
 }
 
 function menuDongBoNgay() {
-  dongBo();
-  SpreadsheetApp.getUi().alert('Đã đồng bộ xong. Job mới từ app đã ghi vào tab HANG_DOI.');
+  var kq = dongBo();
+  SpreadsheetApp.getUi().alert('Đã đồng bộ xong. ' + kq);
 }
 
 function menuLuuDrivePhanBoNgay() {
-  dongBo();
-  SpreadsheetApp.getUi().alert('Đã chạy lưu Drive + phân bổ. Video Xong đã tự lưu Drive, ghi tab VIDEO_DA_DUNG và nạp kênh theo loại đèn (chống trùng).');
+  // Bao ket qua that tung job, khong bao thanh cong chung chung khi con
+  // job chua luu duoc Drive (ghi chu HANG_DOI giu loi de thu lai).
+  var kq = dongBo();
+  SpreadsheetApp.getUi().alert('Đã chạy lưu Drive + phân bổ.\n' + kq);
 }
 
 function menuMoKeHoachThang() {
@@ -58,6 +60,7 @@ function dongBo() {
   var values = sh.getDataRange().getValues();
   var rowById = {};
   for (var i = 1; i < values.length; i++) rowById[String(values[i][0])] = i + 1;
+  var tomTat = [];
   data.jobs.forEach(function (job) {
     var bang = (job.rows || []).map(function (r) {
       return r.cong_suat + '|' + r.ma + '|' + r.gia + '|' + (r.nguon || 'Tuấn sửa tay') + '|' + (r.anh || '');
@@ -67,14 +70,26 @@ function dongBo() {
       Utilities.formatDate(new Date(job.updatedAt), 'Asia/Ho_Chi_Minh', 'dd/MM/yyyy HH:mm'),
       job.note || '', job.lua_chon_nguon_gia_label || 'Bảng giá trước, thiếu lấy website'];
     var linkDrive = null;
+    // Job Xong ma chua co link Drive that (link R2 tam, hoac ghi chu cu
+    // "Chua luu Drive") thi MOI lan dong bo/menu deu thu luu lai, khong
+    // bo qua vi cung danh muc/thang voi video da co trong kho.
     try { linkDrive = napKhoVaPhanBo(job); }
     catch (e) { job._loi_drive = 'loi: ' + e.message; }
-    if (linkDrive) row[7] = linkDrive;
-    if (job._loi_drive) row[9] = (row[9] ? row[9] + ' | ' : '') +
-      'Chua luu Drive: ' + job._loi_drive + ' (bam menu Luu Drive + phan bo ngay de thu lai)';
+    if (linkDrive) {
+      row[7] = linkDrive;
+      // Luu Drive xong: xoa ghi chu loi cu, ghi ket qua that.
+      row[9] = job._thong_bao || 'Đã lưu Drive + ghi kho VIDEO_DA_DUNG.';
+      if (job._loi_drive) row[9] += ' (file phụ: ' + job._loi_drive + ')';
+    } else if (job._loi_drive) {
+      row[9] = (row[9] ? row[9] + ' | ' : '') +
+        'Chua luu Drive: ' + job._loi_drive + ' (bam menu Luu Drive + phan bo ngay de thu lai)';
+    }
     if (rowById[job.id]) sh.getRange(rowById[job.id], 1, 1, 11).setValues([row]);
     else sh.appendRow(row);
+    if (job.status === 'Xong') tomTat.push(job.id + ': ' +
+      (linkDrive ? (job._thong_bao || 'đã lưu Drive') : 'CHƯA lưu Drive — ' + (job._loi_drive || 'chưa rõ lỗi')));
   });
+  return tomTat.length ? tomTat.join('\n') : 'Chưa có job Xong nào cần lưu Drive.';
 }
 
 // ===== Buoc cuoi tu dong: luu Drive + kho + phan bo, khong can Muse =====
@@ -124,8 +139,10 @@ function luuFileDrive(folder, ten, blob) {
 function luuDriveTuR2(job) {
   var base = String(job.drive_url || '');
   if (base.indexOf('bao-gia-api?action=output') < 0) {
-    job._loi_drive = 'link khong phai R2 output: ' + base;
-    return null;
+    // drive_url trong/trong link khac: dung thang output theo ma job
+    // (id ha thuong dung ten file R2), khong bo qua job Xong.
+    base = 'https://tdl-app.pages.dev/bao-gia-api?action=output&id=' +
+      encodeURIComponent(String(job.id).toLowerCase()) + '&kind=mp4';
   }
   var thang = String(job.thang || '').split('/'); // m/yyyy
   var namThang = thang.length === 2
@@ -146,9 +163,14 @@ function luuDriveTuR2(job) {
       .replace(/([?&]id=)([^&]+)/, function (m, p, v) {
         return p + encodeURIComponent(decodeURIComponent(v).toLowerCase());
       });
+    // Thu 2 cach: UA trinh duyet truoc, loi thi UA mac dinh Apps Script.
     var res = UrlFetchApp.fetch(url, { muteHttpExceptions: true,
       followRedirects: true, validateHttpsCertificates: true,
       headers: { 'User-Agent': 'Mozilla/5.0 TDL-Video-Bao-Gia' } });
+    if (res.getResponseCode() !== 200) {
+      res = UrlFetchApp.fetch(url, { muteHttpExceptions: true,
+        followRedirects: true, validateHttpsCertificates: true });
+    }
     var code = res.getResponseCode();
     if (code !== 200) {
       loi.push(kinds[i][0] + ' HTTP ' + code + ' ' +
@@ -180,29 +202,89 @@ function xacNhanDaLuuDrive(job, driveUrl) {
 
 function napKhoVaPhanBo(job) {
   if (job.status !== 'Xong') return;
+  var ss = SpreadsheetApp.getActive();
+  var kho = ss.getSheetByName('VIDEO_DA_DUNG');
+  if (!kho) { job._loi_drive = 'thieu tab VIDEO_DA_DUNG'; return; }
+  var rows = kho.getDataRange().getValues();
+  // Chong trung theo MA JOB: job nay da ghi kho roi thi tra link Drive
+  // cu, xac nhan xoa R2, khong ghi/nạp lai. Khong chan chi vi cung
+  // danh muc/thang/LoaiDen voi video khac.
+  for (var r = 1; r < rows.length; r++) {
+    if (String(rows[r][3]) === String(job.id) && rows[r][6]) {
+      job._thong_bao = 'Đã lưu Drive + ghi kho từ trước (' + rows[r][9] + '), không ghi trùng.';
+      xacNhanDaLuuDrive(job, String(rows[r][6]));
+      return String(rows[r][6]);
+    }
+  }
   var id = driveId(job.drive_url);
   var driveUrl = job.drive_url, thumb = '', mota = '';
   if (!id) { // link R2: tu luu Drive bang DriveApp, khong can OAuth secret
     var luu = luuDriveTuR2(job);
-    if (!luu) return; // chua tai duoc thi cho lan dong bo sau
+    if (!luu) return; // chua tai duoc thi lan dong bo/menu sau thu lai
     id = luu.id; driveUrl = luu.url; thumb = luu.thumb; mota = luu.mota;
   }
-  var ss = SpreadsheetApp.getActive();
-  var kho = ss.getSheetByName('VIDEO_DA_DUNG');
-  if (!kho) return;
-  var ids = kho.getRange(2, 1, Math.max(kho.getLastRow() - 1, 1), 1).getValues();
-  for (var i = 0; i < ids.length; i++) if (String(ids[i][0]) === id) { xacNhanDaLuuDrive(job, driveUrl); return driveUrl; }
+  // Chong trung theo ID Drive.
+  for (var i = 1; i < rows.length; i++) {
+    if (String(rows[i][0]) === id) {
+      job._thong_bao = 'Đã có trong kho VIDEO_DA_DUNG (ID Drive trùng), không ghi/nạp trùng.';
+      xacNhanDaLuuDrive(job, driveUrl);
+      return driveUrl;
+    }
+  }
   var map = MAP_LOAI_DEN[job.danh_muc] || [job.danh_muc, ''];
   var ngay = Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'dd/MM/yyyy');
   var tieuDe = job.tieu_de_video || ('Báo giá ' + job.danh_muc + ' tháng ' + job.thang);
-  kho.appendRow([id, map[0], job.danh_muc, 'Tự động từ app', job.thang, tieuDe,
-    driveUrl, thumb, mota, map[1] ? 'Da_phan_bo' : 'Cho_dang',
-    map[1] ? map[1] + ' (Hệ 1)' : '(chờ gán kênh)', ngay,
-    'Apps Script tự lưu Drive (quyền Tuấn, không OAuth secret) + ghi kho + nạp NGUON_DAI theo LoaiDen, chống trùng ID Drive']);
-  if (!map[1]) { xacNhanDaLuuDrive(job, driveUrl); return driveUrl; }
+  var maJob = (job.rows || []).map(function (x) { return String(x.ma || ''); })
+    .filter(function (x) { return x; });
+  // Chong trung theo MA SAN PHAM: ma cua job da xuat hien trong tieu de/
+  // ghi chu video cung danh muc + thang da ghi kho (vd video lo thang 1
+  // da xep kenh) thi van luu Drive + ghi kho, nhung danh dau
+  // Khong_day_trung, ghi ro ma trung, KHONG nap NGUON_DAI/kenh trung.
+  var maTrung = [];
+  for (var k = 1; k < rows.length; k++) {
+    if (String(rows[k][2]) !== String(job.danh_muc) ||
+        String(rows[k][4]) !== String(job.thang)) continue;
+    var hay = String(rows[k][5]) + ' ' + String(rows[k][12]);
+    maJob.forEach(function (ma) {
+      // Khop tron ma, tranh ma ngan nam trong ma dai hon (D100 trong D100-1).
+      var re = new RegExp(ma.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![0-9A-Za-z-])');
+      if (re.test(hay) && maTrung.indexOf(ma) < 0) maTrung.push(ma);
+    });
+  }
+  var trungMa = maTrung.length > 0;
+  var trangThai = trungMa ? 'Khong_day_trung' : (map[1] ? 'Da_phan_bo' : 'Cho_dang');
+  kho.appendRow([id, map[0], job.danh_muc, job.id, job.thang, tieuDe,
+    driveUrl, thumb, mota, trangThai,
+    trungMa ? '(không nạp kênh — trùng mã)' : (map[1] ? map[1] + ' (Hệ 1)' : '(chờ gán kênh)'), ngay,
+    'Apps Script tự lưu Drive (quyền Tuấn, không OAuth secret) + ghi kho. Mã job: ' + job.id +
+    '. Mã sản phẩm: ' + maJob.join(', ') +
+    (trungMa ? '. TRÙNG mã với video ' + job.danh_muc + ' tháng ' + job.thang +
+      ' đã ghi kho/xếp kênh: ' + maTrung.join(', ') + ' — không nạp NGUON_DAI/kênh trùng.'
+      : '. Nạp NGUON_DAI theo LoaiDen, chống trùng mã job/ID Drive/mã sản phẩm.')]);
+  if (trungMa) {
+    job._thong_bao = 'Đã lưu Drive + ghi kho, nhưng TRÙNG mã ' + maTrung.join(', ') +
+      ' với video ' + job.danh_muc + ' tháng ' + job.thang +
+      ' đã xếp kênh nên không nạp kênh trùng.';
+    xacNhanDaLuuDrive(job, driveUrl);
+    return driveUrl;
+  }
+  if (!map[1]) {
+    job._thong_bao = 'Đã lưu Drive + ghi kho, chờ gán kênh.';
+    xacNhanDaLuuDrive(job, driveUrl);
+    return driveUrl;
+  }
   var yt = SpreadsheetApp.openById(YOUTUBE_HE1_ID).getSheetByName('NGUON_DAI');
-  yt.appendRow([tieuDe, 'https://drive.google.com/file/d/' + id + '/view',
-    map[0], ngay, '', '', '', 'TDL_VIDEO_BAO_GIA']);
+  // Chong trung ID Drive trong NGUON_DAI truoc khi nap.
+  var nguon = yt.getDataRange().getValues();
+  var daNap = nguon.some(function (row) {
+    return row.join(' ').indexOf(id) >= 0;
+  });
+  if (!daNap) {
+    yt.appendRow([tieuDe, 'https://drive.google.com/file/d/' + id + '/view',
+      map[0], ngay, '', '', '', 'TDL_VIDEO_BAO_GIA']);
+  }
+  job._thong_bao = 'Đã lưu Drive + ghi kho + nạp NGUON_DAI ' + map[1] +
+    ' (kênh tự lấy theo khung), đã xác nhận xóa bản tạm R2.';
   xacNhanDaLuuDrive(job, driveUrl);
   return driveUrl;
 }
