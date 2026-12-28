@@ -66,8 +66,12 @@ function dongBo() {
       bang, job.status, job.drive_url || job.run_url || '',
       Utilities.formatDate(new Date(job.updatedAt), 'Asia/Ho_Chi_Minh', 'dd/MM/yyyy HH:mm'),
       job.note || '', job.lua_chon_nguon_gia_label || 'Bảng giá trước, thiếu lấy website'];
-    var linkDrive = napKhoVaPhanBo(job);
+    var linkDrive = null;
+    try { linkDrive = napKhoVaPhanBo(job); }
+    catch (e) { job._loi_drive = 'loi: ' + e.message; }
     if (linkDrive) row[7] = linkDrive;
+    if (job._loi_drive) row[9] = (row[9] ? row[9] + ' | ' : '') +
+      'Chua luu Drive: ' + job._loi_drive + ' (bam menu Luu Drive + phan bo ngay de thu lai)';
     if (rowById[job.id]) sh.getRange(rowById[job.id], 1, 1, 11).setValues([row]);
     else sh.appendRow(row);
   });
@@ -119,7 +123,10 @@ function luuFileDrive(folder, ten, blob) {
 // Tra {id, url, thumb, mota} hoac null neu chua tai duoc (lan sau thu lai).
 function luuDriveTuR2(job) {
   var base = String(job.drive_url || '');
-  if (base.indexOf('bao-gia-api?action=output') < 0) return null;
+  if (base.indexOf('bao-gia-api?action=output') < 0) {
+    job._loi_drive = 'link khong phai R2 output: ' + base;
+    return null;
+  }
   var thang = String(job.thang || '').split('/'); // m/yyyy
   var namThang = thang.length === 2
     ? thang[1] + '-' + ('0' + thang[0]).slice(-2) : 'khac';
@@ -131,14 +138,22 @@ function luuDriveTuR2(job) {
   var kinds = [['mp4', 'video-bao-gia-' + slug + '.mp4'],
     ['png', 'thumbnail-' + slug + '.png'], ['txt', 'mo-ta-' + slug + '.txt']];
   var files = {};
+  var loi = [];
   for (var i = 0; i < kinds.length; i++) {
     var url = base.replace(/kind=[a-z]+/, 'kind=' + kinds[i][0]);
-    var res = UrlFetchApp.fetch(url, { muteHttpExceptions: true });
-    if (res.getResponseCode() !== 200) return null;
+    var res = UrlFetchApp.fetch(url, { muteHttpExceptions: true,
+      followRedirects: true,
+      headers: { 'User-Agent': 'Mozilla/5.0 TDL-Video-Bao-Gia' } });
+    var code = res.getResponseCode();
+    if (code !== 200) { loi.push(kinds[i][0] + ' HTTP ' + code); continue; }
     files[kinds[i][0]] = luuFileDrive(folder, kinds[i][1], res.getBlob());
   }
+  // mp4 la bat buoc; png/txt thieu van ghi kho, ghi ro loi de kiem tra.
+  if (!files.mp4) { job._loi_drive = loi.join('; '); return null; }
+  if (loi.length) job._loi_drive = 'thieu file phu: ' + loi.join('; ');
   return { id: files.mp4.getId(), url: files.mp4.getUrl(),
-    thumb: files.png.getUrl(), mota: files.txt.getUrl() };
+    thumb: files.png ? files.png.getUrl() : '',
+    mota: files.txt ? files.txt.getUrl() : '' };
 }
 
 function napKhoVaPhanBo(job) {
