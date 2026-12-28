@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Lay 1 job cho tu hang doi TDL App, dung video, ghi trang thai ve.
+"""Lay toi da 8 job cho tu hang doi TDL App, dung video, ghi trang thai ve.
 
 Xac thuc bang OIDC token GitHub Actions (aud tdl-video-bao-gia), khong secret.
 Khong co job cho thi thoat 0, workflow khong loi.
@@ -36,13 +36,11 @@ def api(action, payload, token):
         return json.load(r)
 
 
-def main():
-    token = oidc_token()
+def run_one(token):
     claimed = api("claim", {"run_url": RUN_URL}, token)
     job = claimed.get("job")
     if not job:
-        print("Khong co job cho dung.")
-        return 0
+        return False
     print(f"Job {job['id']}: {job['danh_muc']} thang {job['thang']}")
     data = {k: job.get(k, "") for k in
             ("danh_muc", "thang", "ngay_gia", "nguon_gia", "rows", "tieu_de_video")}
@@ -53,7 +51,8 @@ def main():
     except Exception as e:  # noqa: BLE001
         api("update", {"id": job["id"], "status": "Lỗi", "run_url": RUN_URL,
                        "note": f"Dung video loi: {e}"[:300]}, token)
-        raise
+        print(f"LOI job {job['id']}: {e}")
+        return True
     # Luu dau ra len R2 app truoc (khong can secret), Drive la ban chinh.
     try:
         from render import upload_output
@@ -68,6 +67,19 @@ def main():
                    "drive_url": r2_url,
                    "note": "Video da luu R2 app; Apps Script Sheet tu tai ve luu Drive + ghi kho + nap kenh"}, token)
     print(f"DONE job {job['id']}")
+    return True
+
+
+def main():
+    token = oidc_token()
+    done = 0
+    # Tao ca thang: xu ly tuan tu toi da 8 job trong mot luot, loi 1 job
+    # khong chan cac danh muc con lai.
+    for _ in range(8):
+        if not run_one(token):
+            break
+        done += 1
+    print(f"Da xu ly {done} job trong luot nay.")
     return 0
 
 
