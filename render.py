@@ -374,6 +374,14 @@ def render_one(data_file, outdir="output"):
 
 
 def main():
+    # Lich 08:00 ngay 1 hang thang trong workflow san co goi render.py:
+    # thay vi dung lai lo cu, tu tao ca thang (2 video/danh muc, SKU chu
+    # luc, cong tac trong app) roi dung tuan tu hang doi. Khong can sua
+    # workflow/secret, xac thuc OIDC nhu queue runner.
+    if os.environ.get("GITHUB_EVENT_NAME") == "schedule":
+        subprocess.run([sys.executable, "auto_month.py"], check=True)
+        subprocess.run([sys.executable, "queue_runner.py"], check=True)
+        return
     data_file = sys.argv[1] if len(sys.argv) > 1 else "data/nguon-done-2027-01.json"
     # Push/lich thang dung file mac dinh: data/current.txt chi dinh job moi nhat.
     # current.txt co the la danh sach lo thang (moi dong 1 file data/*.json):
