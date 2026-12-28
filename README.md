@@ -34,3 +34,7 @@ Tiêu đề YouTube tự sinh `Báo giá <danh mục> tháng <m>/<năm> | <mã t
 3. Bấm **Tạo video báo giá**, chờ trạng thái Xong + link Drive ngay dưới nút, mở video kiểm tra.
 4. Kiểm Sheet tab `VIDEO_DA_DUNG`: video mới có dòng Cho_dang + LoaiDen + kênh đích; phân bổ kênh theo LoaiDen như hệ video ảnh. Muốn đăng ngay hôm nay: đưa dòng vào đầu hàng Cho_dang của tab `Kenh_X_Dai` đúng kênh và ghi `NGUON_DAI` Done + kênh nhận để chống trùng ID Drive.
 5. Cài một lần duy nhất: Apps Script trong Sheet TDL_VIDEO_BAO_GIA (Extensions → Apps Script → dán toàn bộ `apps-script/Code.gs` → chạy `caiDongBo` → cấp quyền). Không cần lấy/dán OAuth secret nào. Chưa cài bước này thì video vẫn dựng + xem được trong app, nhưng chưa tự lưu Drive/ghi kho/nạp kênh.
+
+## Bền, 0 phí dung lượng
+
+GitHub Actions dựng miễn phí, Drive của Tuấn giữ bản chính, YouTube đăng thật, Sheet giữ kế hoạch/kho. R2 Cloudflare chỉ chứa tạm video chờ Apps Script lưu Drive; lưu Drive + ghi kho thành công, Apps Script xác nhận bằng Google ID token chủ tài khoản (`confirm-drive-saved`) và app tự xóa bản tạm R2. Chưa có link Drive thật hoặc xác thực không đúng thì tuyệt đối không xóa R2.

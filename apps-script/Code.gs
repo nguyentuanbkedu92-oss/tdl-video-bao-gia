@@ -156,6 +156,19 @@ function luuDriveTuR2(job) {
     mota: files.txt ? files.txt.getUrl() : '' };
 }
 
+// Bao app da luu Drive + ghi kho xong de app xoa ban tam R2 (0 phi dung
+// luong). Xac thuc bang Google ID token cua chu tai khoan; loi xac nhan
+// khong lam hong viec luu Drive, lan dong bo sau thu lai.
+function xacNhanDaLuuDrive(job, driveUrl) {
+  try {
+    UrlFetchApp.fetch('https://tdl-app.pages.dev/bao-gia-api', {
+      method: 'post', contentType: 'application/json', muteHttpExceptions: true,
+      headers: { Authorization: 'Bearer ' + ScriptApp.getIdentityToken() },
+      payload: JSON.stringify({ action: 'confirm-drive-saved', id: job.id, drive_url: driveUrl })
+    });
+  } catch (e) { /* giu R2, lan sau xac nhan lai */ }
+}
+
 function napKhoVaPhanBo(job) {
   if (job.status !== 'Xong') return;
   var id = driveId(job.drive_url);
@@ -169,7 +182,7 @@ function napKhoVaPhanBo(job) {
   var kho = ss.getSheetByName('VIDEO_DA_DUNG');
   if (!kho) return;
   var ids = kho.getRange(2, 1, Math.max(kho.getLastRow() - 1, 1), 1).getValues();
-  for (var i = 0; i < ids.length; i++) if (String(ids[i][0]) === id) return driveUrl;
+  for (var i = 0; i < ids.length; i++) if (String(ids[i][0]) === id) { xacNhanDaLuuDrive(job, driveUrl); return driveUrl; }
   var map = MAP_LOAI_DEN[job.danh_muc] || [job.danh_muc, ''];
   var ngay = Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'dd/MM/yyyy');
   var tieuDe = job.tieu_de_video || ('Báo giá ' + job.danh_muc + ' tháng ' + job.thang);
@@ -177,9 +190,10 @@ function napKhoVaPhanBo(job) {
     driveUrl, thumb, mota, map[1] ? 'Da_phan_bo' : 'Cho_dang',
     map[1] ? map[1] + ' (Hệ 1)' : '(chờ gán kênh)', ngay,
     'Apps Script tự lưu Drive (quyền Tuấn, không OAuth secret) + ghi kho + nạp NGUON_DAI theo LoaiDen, chống trùng ID Drive']);
-  if (!map[1]) return driveUrl;
+  if (!map[1]) { xacNhanDaLuuDrive(job, driveUrl); return driveUrl; }
   var yt = SpreadsheetApp.openById(YOUTUBE_HE1_ID).getSheetByName('NGUON_DAI');
   yt.appendRow([tieuDe, 'https://drive.google.com/file/d/' + id + '/view',
     map[0], ngay, '', '', '', 'TDL_VIDEO_BAO_GIA']);
+  xacNhanDaLuuDrive(job, driveUrl);
   return driveUrl;
 }
