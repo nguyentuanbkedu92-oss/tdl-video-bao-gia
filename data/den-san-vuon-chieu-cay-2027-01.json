@@ -1,0 +1,126 @@
+{
+ "danh_muc": "Đèn sân vườn chiếu cây",
+ "thang": "1/2027",
+ "ngay_gia": "28/12/2026",
+ "nguon_gia": "Bảng giá 2027 (giá bán lẻ), thanhdatled.com",
+ "dong_nguon_gia": "Giá bán lẻ Bảng giá 2027, mã nào thiếu lấy giá website",
+ "cot_ma": "MÃ SẢN PHẨM",
+ "dong_gia_chot": "Giá bán lẻ Bảng giá 2027 ngày 28/12/2026",
+ "dong_nguon_mo_ta": "Giá bán lẻ theo Bảng giá 2027 ngày 28/12/2026; mã nào bảng giá thiếu giá thì lấy giá website hiển thị. Cấu hình khác nhắn Zalo báo giá theo mã.",
+ "ghi_chu_trang1": "Chọn đúng công suất + cấu hình theo nhu cầu thực tế",
+ "ghi_chu_trang": "Kiểm tra thông số + tình trạng hàng trước khi đặt",
+ "rows": [
+  {
+   "cong_suat": "3W",
+   "ma": "TDL-LT15-01",
+   "gia": "430.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://s.alicdn.com/@sc04/kf/Hb6b695cf7d564520b4401889878cb52fg.jpg?avif=close&webp=close",
+   "ten": "Đèn chiếu cây ly LT16 3W Ø65x70x115mm IP66"
+  },
+  {
+   "cong_suat": "3W",
+   "ma": "TDL-LT15-01-RGB",
+   "gia": "470.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://s.alicdn.com/@sc04/kf/H20ed9c9d7c4a4f80a74a20d35c848689q.png?avif=close&webp=close",
+   "ten": "Đèn chiếu cây ly LT16 3W Ø65x70x115mm IP66 RGB"
+  },
+  {
+   "cong_suat": "7W",
+   "ma": "TDL-CB03-7",
+   "gia": "500.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://s.alicdn.com/@sc04/kf/HTB1Gvk7X.rrK1RkSne1q6ArVVXaB.jpg?avif=close&webp=close",
+   "ten": "Đèn cắm cỏ nhôm cnc CB03 7W Ø64x90mm IP66"
+  },
+  {
+   "cong_suat": "7W",
+   "ma": "TDL-CB03-7M",
+   "gia": "560.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://s.alicdn.com/@sc04/kf/H580efe012c1c4e9da979f57e3b4976e5X.jpg?avif=close&webp=close",
+   "ten": "Đèn cắm cỏ nhôm cnc CB03 7W Ø64x130mm IP66"
+  },
+  {
+   "cong_suat": "10W",
+   "ma": "TDL-SV01-300",
+   "gia": "660.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://s.alicdn.com/@sc04/kf/H7388d27af36a4a1598788e10a2f7f8ceL.jpg?avif=close&webp=close",
+   "ten": "Đèn trụ sân vườn dẫn lối SV01 10W Ø108x300mm IP65"
+  },
+  {
+   "cong_suat": "10W",
+   "ma": "TDL-SV04-300",
+   "gia": "910.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://s.alicdn.com/@sc04/kf/H5c68d80ea35341ffa12003b7102c062fj.jpg?avif=close&webp=close",
+   "ten": "Đèn trụ sân vườn dẫn lối SV04 10W Ø110x400mm Mũ: Ø150 mm IP65"
+  },
+  {
+   "cong_suat": "3W",
+   "ma": "TDL-LT01-3",
+   "gia": "250.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://pub-8e71ade482bb46c6ad986faeb0875b2f.r2.dev/kho-anh-tdl/dk-bang-gia/2c758b81ecc690f0.webp",
+   "ten": "Lt01 - Đèn Chiếu Cây Tròn Xám 3W KT Ø75x110mm góc 30°- 45°-60° 3000K/4000K/6000K 24/220V I"
+  },
+  {
+   "cong_suat": "3W",
+   "ma": "TDL-LT01-3-RGB",
+   "gia": "270.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://pub-8e71ade482bb46c6ad986faeb0875b2f.r2.dev/kho-anh-tdl/dk-bang-gia/2c758b81ecc690f0.webp",
+   "ten": "Lt01 - Đèn Chiếu Cây Tròn Xám 3W KT Ø75x110mm góc 30°- 45°-60° RGB 24/220V IP66 Hợp kim nh"
+  },
+  {
+   "cong_suat": "6W",
+   "ma": "TDL-LT01-6",
+   "gia": "420.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://pub-8e71ade482bb46c6ad986faeb0875b2f.r2.dev/kho-anh-tdl/dk-bang-gia/2c758b81ecc690f0.webp",
+   "ten": "Lt01 - Đèn Chiếu Cây Tròn Xám 6W KT Ø125x150mm góc 30°- 45°-60° 3000K/4000K/6000K 24/220V "
+  },
+  {
+   "cong_suat": "6W",
+   "ma": "TDL-LT01-6-RGB",
+   "gia": "450.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://pub-8e71ade482bb46c6ad986faeb0875b2f.r2.dev/kho-anh-tdl/dk-bang-gia/2c758b81ecc690f0.webp",
+   "ten": "Lt01 - Đèn Chiếu Cây Tròn Xám 6W KT Ø125x150mm góc 30°- 45°-60° RGB 24/220V IP66 Hợp kim n"
+  },
+  {
+   "cong_suat": "9W",
+   "ma": "TDL-LT01-9",
+   "gia": "470.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://pub-8e71ade482bb46c6ad986faeb0875b2f.r2.dev/kho-anh-tdl/dk-bang-gia/2c758b81ecc690f0.webp",
+   "ten": "Lt01 - Đèn Chiếu Cây Tròn Xám 9W KT Ø155x190mm góc 30°- 45°-60° 3000K/4000K/6000K 24/220V "
+  },
+  {
+   "cong_suat": "9W",
+   "ma": "TDL-LT01-9-RGB",
+   "gia": "520.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://pub-8e71ade482bb46c6ad986faeb0875b2f.r2.dev/kho-anh-tdl/dk-bang-gia/2c758b81ecc690f0.webp",
+   "ten": "Lt01 - Đèn Chiếu Cây Tròn Xám 9W KT Ø155x190mm góc 30°- 45°-60° RGB 24/220V IP66 Hợp kim n"
+  },
+  {
+   "cong_suat": "12W",
+   "ma": "TDL-LT01-12",
+   "gia": "520.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://pub-8e71ade482bb46c6ad986faeb0875b2f.r2.dev/kho-anh-tdl/dk-bang-gia/836109cbf67ccbd5.webp",
+   "ten": "Lt01 - Đèn Chiếu Cây Tròn Xám 12W KT Ø155x190mm góc 30°- 45°-60° 3000K/4000K/6000K 24/220V"
+  },
+  {
+   "cong_suat": "12W",
+   "ma": "TDL-LT01-12-RGB",
+   "gia": "560.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://pub-8e71ade482bb46c6ad986faeb0875b2f.r2.dev/kho-anh-tdl/dk-bang-gia/836109cbf67ccbd5.webp",
+   "ten": "Lt01 - Đèn Chiếu Cây Tròn Xám 12W KT Ø155x190mm góc 30°- 45°-60° RGB 24/220V IP66 Hợp kim "
+  }
+ ]
+}

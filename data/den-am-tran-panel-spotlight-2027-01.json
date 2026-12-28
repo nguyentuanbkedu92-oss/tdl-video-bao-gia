@@ -1,0 +1,126 @@
+{
+ "danh_muc": "Đèn âm trần panel spotlight",
+ "thang": "1/2027",
+ "ngay_gia": "28/12/2026",
+ "nguon_gia": "Bảng giá 2027 (giá bán lẻ), thanhdatled.com",
+ "dong_nguon_gia": "Giá bán lẻ Bảng giá 2027, mã nào thiếu lấy giá website",
+ "cot_ma": "MÃ SẢN PHẨM",
+ "dong_gia_chot": "Giá bán lẻ Bảng giá 2027 ngày 28/12/2026",
+ "dong_nguon_mo_ta": "Giá bán lẻ theo Bảng giá 2027 ngày 28/12/2026; mã nào bảng giá thiếu giá thì lấy giá website hiển thị. Cấu hình khác nhắn Zalo báo giá theo mã.",
+ "ghi_chu_trang1": "Chọn đúng công suất + cấu hình theo nhu cầu thực tế",
+ "ghi_chu_trang": "Kiểm tra thông số + tình trạng hàng trước khi đặt",
+ "rows": [
+  {
+   "cong_suat": "12W",
+   "ma": "TDL-28-12",
+   "gia": "360.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://pub-8e71ade482bb46c6ad986faeb0875b2f.r2.dev/kho-anh-tdl/dk-bang-gia/d6d601bb4f358f96.webp",
+   "ten": "Âm Trần Gắn Nổi Vuông 12W KT 117*117*H55 góc 15-24-36-60° 3000K/4000K/6000K BH 36 tháng"
+  },
+  {
+   "cong_suat": "24W",
+   "ma": "TDL-28-24",
+   "gia": "720.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://pub-8e71ade482bb46c6ad986faeb0875b2f.r2.dev/kho-anh-tdl/dk-bang-gia/960e376617526577.webp",
+   "ten": "Âm Trần Gắn Nổi Vuông 12W*2 KT 226*117*H55 góc 15-24-36-60° 3000K/4000K/6000K BH 36 tháng"
+  },
+  {
+   "cong_suat": "36W",
+   "ma": "TDL-28-36",
+   "gia": "1.030.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://pub-8e71ade482bb46c6ad986faeb0875b2f.r2.dev/kho-anh-tdl/dk-bang-gia/4899abbf1e7c0326.webp",
+   "ten": "Âm Trần Gắn Nổi Vuông 12W*3 KT 328*117*H55 góc 15-24-36-60° 3000K/4000K/6000K BH 36 tháng"
+  },
+  {
+   "cong_suat": "48W",
+   "ma": "TDL-28-48",
+   "gia": "1.370.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://pub-8e71ade482bb46c6ad986faeb0875b2f.r2.dev/kho-anh-tdl/dk-bang-gia/a0fb4224158a6c89.webp",
+   "ten": "Âm Trần Gắn Nổi Vuông 12W*4 KT 226*226*H55 góc 15-24-36-60° 3000K/4000K/6000K BH 36 tháng"
+  },
+  {
+   "cong_suat": "12W",
+   "ma": "TDL-13-12",
+   "gia": "300.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://pub-8e71ade482bb46c6ad986faeb0875b2f.r2.dev/kho-anh-tdl/dk-bang-gia/e26c6051f9e19fa5.webp",
+   "ten": "Đèn Âm Trần Vuông 12W KT 88*88*H74mm lỗ khoét 75mm góc 15-24-36-60° 3000K/4000K/6000K IP20"
+  },
+  {
+   "cong_suat": "24W",
+   "ma": "TDL-14-24",
+   "gia": "580.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://pub-8e71ade482bb46c6ad986faeb0875b2f.r2.dev/kho-anh-tdl/dk-bang-gia/dd2c5c8b34aa7188.webp",
+   "ten": "Đèn Âm Trần Vuông 2*12W KT 168*88*H74mm lỗ khoét 75x160mm góc 15-24-36-60° 3000K/4000K/600"
+  },
+  {
+   "cong_suat": "36W",
+   "ma": "TDL-15-36",
+   "gia": "850.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://pub-8e71ade482bb46c6ad986faeb0875b2f.r2.dev/kho-anh-tdl/dk-bang-gia/ef0ea51e68affd3c.webp",
+   "ten": "Đèn Âm Trần Vuông 3*12W KT 247*88*H74mm lỗ khoét 75x240mm góc 15-24-36-60° 3000K/4000K/600"
+  },
+  {
+   "cong_suat": "48W",
+   "ma": "TDL-16-48",
+   "gia": "1.130.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://pub-8e71ade482bb46c6ad986faeb0875b2f.r2.dev/kho-anh-tdl/dk-bang-gia/adc557736ddb81e9.webp",
+   "ten": "Đèn Âm Trần Vuông 4*12W KT 168*168*H89mm lỗ khoét 160x160mm góc 15-24-36-60° 3000K/4000K/6"
+  },
+  {
+   "cong_suat": "20W",
+   "ma": "TDL-17-20",
+   "gia": "360.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://pub-8e71ade482bb46c6ad986faeb0875b2f.r2.dev/kho-anh-tdl/dk-bang-gia/e26c6051f9e19fa5.webp",
+   "ten": "Đèn Âm Trần Vuông 20W KT 115*115*H83mm lỗ khoét φ95mm góc 15-24-36° 3000K/4000K/6000K IP20"
+  },
+  {
+   "cong_suat": "40W",
+   "ma": "TDL-18-40",
+   "gia": "720.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://pub-8e71ade482bb46c6ad986faeb0875b2f.r2.dev/kho-anh-tdl/dk-bang-gia/dd2c5c8b34aa7188.webp",
+   "ten": "Đèn Âm Trần Vuông 2*20W KT 216*115*H83mm lỗ khoét 200*95mm góc 15-24-36° 3000K/4000K/6000K"
+  },
+  {
+   "cong_suat": "60W",
+   "ma": "TDL-19-60",
+   "gia": "1.080.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://pub-8e71ade482bb46c6ad986faeb0875b2f.r2.dev/kho-anh-tdl/dk-bang-gia/ef0ea51e68affd3c.webp",
+   "ten": "Đèn Âm Trần Vuông 3*20W KT 317.5*115*H83mm lỗ khoét 300*95mm góc 15-24-36° 3000K/4000K/600"
+  },
+  {
+   "cong_suat": "10W",
+   "ma": "TDL-20-10",
+   "gia": "240.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://pub-8e71ade482bb46c6ad986faeb0875b2f.r2.dev/kho-anh-tdl/dk-bang-gia/e6fca76cbff4595a.webp",
+   "ten": "Đèn Âm Trần Vuông 10W KT 120*120*H75mm lỗ khoét 100*100mm góc 15-24-36° 3000K/4000K/6000K "
+  },
+  {
+   "cong_suat": "20W",
+   "ma": "TDL-21",
+   "gia": "410.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://pub-8e71ade482bb46c6ad986faeb0875b2f.r2.dev/kho-anh-tdl/dk-bang-gia/0f93960b365575ce.webp",
+   "ten": "Đèn Âm Trần Vuông 20W KT 230*120*H75mm lỗ khoét 210*100mm góc 15-24-36° 3000K/4000K/6000K "
+  },
+  {
+   "cong_suat": "12W",
+   "ma": "TDL-48-12",
+   "gia": "340.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://pub-8e71ade482bb46c6ad986faeb0875b2f.r2.dev/kho-anh-tdl/dk-bang-gia/4397e848fd6323cc.webp",
+   "ten": "Đèn Âm Trần Vuông 12W KT 85*85*H90mm lỗ khoét 76*76mm góc 15-24-36-60° 3000K/4000K/6000K I"
+  }
+ ]
+}

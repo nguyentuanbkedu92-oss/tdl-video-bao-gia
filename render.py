@@ -244,7 +244,7 @@ def generic_scripts(data, n_slides):
     scripts = [
         f"Thành Đạt LED báo giá {data['danh_muc']} tháng {data['thang']}. "
         f"{len(rows)} mã phổ biến từ {rows[0]['cong_suat']} đến {rows[-1]['cong_suat']}, "
-        "giá bán đang hiện trên website. Anh em xem bảng giá trên màn hình, "
+        "giá bán lẻ theo bảng giá Thành Đạt. Anh em xem bảng giá trên màn hình, "
         "cần mã nào chụp lại gửi Zalo."]
     pages = [rows[i:i + 5] for i in range(0, len(rows), 5)]
     for page in pages:
@@ -253,25 +253,52 @@ def generic_scripts(data, n_slides):
             "Giá từng mã hiện rõ trên màn hình. Lưu ý chọn đúng thông số "
             "theo nhu cầu thực tế, không chỉ nhìn công suất.")
     scripts.append(
-        f"Giá trên là giá bán hiện trên web ngày {data.get('ngay_gia', '')}. "
+        f"Giá trên là giá bán lẻ bảng giá Thành Đạt ngày {data.get('ngay_gia', '')}. "
         "Mua số lượng hoặc mua sỉ, nhắn Zalo không chín tám sáu, bốn bảy bốn, "
         "sáu bảy một để Thành Đạt báo giá riêng và kiểm tra tồn kho trước khi chốt.")
     return scripts[:n_slides]
 
 
-def main():
-    data_file = sys.argv[1] if len(sys.argv) > 1 else "data/nguon-done-2027-01.json"
-    # Push/lich thang dung file mac dinh: data/current.txt chi dinh job moi nhat
-    if data_file == "data/nguon-done-2027-01.json" and os.path.exists("data/current.txt"):
-        pointer = open("data/current.txt", encoding="utf-8").read().strip()
-        if pointer and os.path.exists(pointer):
-            data_file = pointer
+def upload_output(slug_id, outdir):
+    """Luu video/thumbnail/mo-ta len R2 cua TDL App bang OIDC GitHub.
+
+    Khong can secret OAuth Drive de co link video; Drive van la noi luu
+    chinh khi Tuấn dien secret. Loi upload khong lam hong video da dung.
+    """
+    url = os.environ.get("ACTIONS_ID_TOKEN_REQUEST_URL", "")
+    token = os.environ.get("ACTIONS_ID_TOKEN_REQUEST_TOKEN", "")
+    if not url or not token:
+        print("[output] khong co OIDC, bo qua luu R2", flush=True)
+        return
+    try:
+        req = urllib.request.Request(
+            url + "&audience=tdl-video-bao-gia",
+            headers={"Authorization": "Bearer " + token})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            oidc = json.load(r)["value"]
+        for kind, fname in (("mp4", "video-bao-gia.mp4"),
+                            ("png", "thumbnail.png"), ("txt", "mo-ta.txt")):
+            path = os.path.join(outdir, fname)
+            with open(path, "rb") as f:
+                body = f.read()
+            req = urllib.request.Request(
+                "https://tdl-app.pages.dev/bao-gia-api?action=upload-output"
+                f"&id={slug_id}&kind={kind}", data=body, method="POST",
+                headers={"Authorization": "Bearer " + oidc,
+                         "content-type": "application/octet-stream"})
+            with urllib.request.urlopen(req, timeout=120) as r:
+                print(f"[output] {slug_id}.{kind}: {r.read().decode()[:200]}",
+                      flush=True)
+    except Exception as e:  # noqa: BLE001
+        print(f"[output] luu R2 loi: {e}", flush=True)
+
+
+def render_one(data_file, outdir="output"):
     with open(data_file, encoding="utf-8") as f:
         data = json.load(f)
     if not data.get("tieu_de_video"):
         data["tieu_de_video"] = make_title(data)
     assert len(data["tieu_de_video"]) <= 100, "tieu de YouTube vuot 100 ky tu"
-    outdir = "output"
     os.makedirs(outdir, exist_ok=True)
     slides = make_slides(data, outdir)
     scripts = data.get("giong_doc") or []
@@ -312,6 +339,31 @@ def main():
         f.write(f"TIÊU ĐỀ:\n{data['tieu_de_video']}\n\nMÔ TẢ:\n{mo_ta}{credit}\n\n"
                 f"BÌNH LUẬN GHIM:\n{ghim}\n")
     print(f"DONE {video} {duration(video):.1f}s giong={voices_used}")
+    return data
+
+
+def main():
+    data_file = sys.argv[1] if len(sys.argv) > 1 else "data/nguon-done-2027-01.json"
+    # Push/lich thang dung file mac dinh: data/current.txt chi dinh job moi nhat.
+    # current.txt co the la danh sach lo thang (moi dong 1 file data/*.json):
+    # dung het lo trong 1 luot GitHub, moi video luu R2 app theo slug file.
+    if data_file == "data/nguon-done-2027-01.json" and os.path.exists("data/current.txt"):
+        lines = [l.strip() for l in open("data/current.txt", encoding="utf-8")
+                 if l.strip() and os.path.exists(l.strip())]
+        if len(lines) > 1:
+            for path in lines:
+                slug_id = os.path.splitext(os.path.basename(path))[0]
+                print(f"=== LO {slug_id} ===", flush=True)
+                render_one(path, os.path.join("output", slug_id))
+                upload_output(slug_id, os.path.join("output", slug_id))
+            print(f"DONE LO {len(lines)} video")
+            return
+        if lines:
+            data_file = lines[0]
+    render_one(data_file, "output")
+    slug_id = os.path.splitext(os.path.basename(data_file))[0]
+    if slug_id != "job":
+        upload_output(slug_id, "output")
 
 
 if __name__ == "__main__":

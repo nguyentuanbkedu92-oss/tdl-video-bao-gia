@@ -1,0 +1,126 @@
+{
+ "danh_muc": "Đèn đường",
+ "thang": "1/2027",
+ "ngay_gia": "28/12/2026",
+ "nguon_gia": "Bảng giá 2027 (giá bán lẻ), thanhdatled.com",
+ "dong_nguon_gia": "Giá bán lẻ Bảng giá 2027, mã nào thiếu lấy giá website",
+ "cot_ma": "MÃ SẢN PHẨM",
+ "dong_gia_chot": "Giá bán lẻ Bảng giá 2027 ngày 28/12/2026",
+ "dong_nguon_mo_ta": "Giá bán lẻ theo Bảng giá 2027 ngày 28/12/2026; mã nào bảng giá thiếu giá thì lấy giá website hiển thị. Cấu hình khác nhắn Zalo báo giá theo mã.",
+ "ghi_chu_trang1": "Chọn đúng công suất + cấu hình theo nhu cầu thực tế",
+ "ghi_chu_trang": "Kiểm tra thông số + tình trạng hàng trước khi đặt",
+ "rows": [
+  {
+   "cong_suat": "50W",
+   "ma": "TDLDD14-50",
+   "gia": "960.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQXg147YNcaK21i_cvaIKgd1uF6xub_7s2UkQTNpCV6dJjTM8mlIhCdTHo&s=10",
+   "ten": "Đèn đường led Module TD14"
+  },
+  {
+   "cong_suat": "100W",
+   "ma": "TDLDD14-100",
+   "gia": "1.140.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://tdllighting.com/wp-content/uploads/2022/10/Den-duong-led-TD14-100W-2.png",
+   "ten": "Đèn đường led Module TD14"
+  },
+  {
+   "cong_suat": "150W",
+   "ma": "TDLDD14-150",
+   "gia": "1.420.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://tdllighting.com/wp-content/uploads/2022/10/Den-duong-led-TD14-150W-2.png",
+   "ten": "Đèn đường led Module TD14"
+  },
+  {
+   "cong_suat": "200W",
+   "ma": "TDLDD14-200",
+   "gia": "1.700.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://tdllighting.com/wp-content/uploads/2022/10/Den-duong-led-TD14-200W-2.png",
+   "ten": "Đèn đường led Module TD14"
+  },
+  {
+   "cong_suat": "250W",
+   "ma": "TDLDD14-250",
+   "gia": "2.120.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://tdllighting.com/wp-content/uploads/2022/10/Den-duong-led-TD14-250W-2.png",
+   "ten": "Đèn đường led Module TD14"
+  },
+  {
+   "cong_suat": "300W",
+   "ma": "TDLDD14-300",
+   "gia": "2.490.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://tdllighting.com/wp-content/uploads/2022/10/Den-duong-led-TD14-250W-2.png",
+   "ten": "Đèn đường led Module TD14"
+  },
+  {
+   "cong_suat": "30W",
+   "ma": "TDLDLD-30",
+   "gia": "360.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://tdllighting.com/wp-content/uploads/2022/10/den-duong-led-chiec-la-30w.png",
+   "ten": "Đèn đường chiếc lá"
+  },
+  {
+   "cong_suat": "50W",
+   "ma": "TDLDLD-50",
+   "gia": "400.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://tdllighting.com/wp-content/uploads/2022/10/den-duong-led-chiec-la-50w.png",
+   "ten": "Đèn đường chiếc lá"
+  },
+  {
+   "cong_suat": "80W",
+   "ma": "TDLDLD-80",
+   "gia": "750.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://tdllighting.com/wp-content/uploads/2022/10/den-duong-led-chiec-la-100w-2.png",
+   "ten": "Đèn đường chiếc lá"
+  },
+  {
+   "cong_suat": "100W",
+   "ma": "TDLDLD-100",
+   "gia": "830.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://tdllighting.com/wp-content/uploads/2022/10/den-duong-led-chiec-la-100w-2.png",
+   "ten": "Đèn đường chiếc lá"
+  },
+  {
+   "cong_suat": "150W",
+   "ma": "TDLDLD-150",
+   "gia": "1.180.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://tdllighting.com/wp-content/uploads/2022/10/den-duong-led-chiec-la-150w.png",
+   "ten": "Đèn đường chiếc lá"
+  },
+  {
+   "cong_suat": "200W",
+   "ma": "TDLDLD-200",
+   "gia": "1.420.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://tdllighting.com/wp-content/uploads/2022/10/den-duong-led-chiec-la-200w.png",
+   "ten": "Đèn đường chiếc lá"
+  },
+  {
+   "cong_suat": "250W",
+   "ma": "TDLDLD-250",
+   "gia": "1.820.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://tdllighting.com/wp-content/uploads/2022/10/den-duong-led-chiec-la-250w.png",
+   "ten": "Đèn đường chiếc lá"
+  },
+  {
+   "cong_suat": "50W",
+   "ma": "TDLD371-50",
+   "gia": "1.420.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://tdllighting.com/wp-content/uploads/2022/10/den-duong-led-brp371-150w.png",
+   "ten": "Đèn đường led Philips Brp371"
+  }
+ ]
+}

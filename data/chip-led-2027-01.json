@@ -1,0 +1,126 @@
+{
+ "danh_muc": "Chip LED",
+ "thang": "1/2027",
+ "ngay_gia": "28/12/2026",
+ "nguon_gia": "Bảng giá 2027 (giá bán lẻ), thanhdatled.com",
+ "dong_nguon_gia": "Giá bán lẻ Bảng giá 2027, mã nào thiếu lấy giá website",
+ "cot_ma": "MÃ SẢN PHẨM",
+ "dong_gia_chot": "Giá bán lẻ Bảng giá 2027 ngày 28/12/2026",
+ "dong_nguon_mo_ta": "Giá bán lẻ theo Bảng giá 2027 ngày 28/12/2026; mã nào bảng giá thiếu giá thì lấy giá website hiển thị. Cấu hình khác nhắn Zalo báo giá theo mã.",
+ "ghi_chu_trang1": "Chọn đúng công suất + cấu hình theo nhu cầu thực tế",
+ "ghi_chu_trang": "Kiểm tra thông số + tình trạng hàng trước khi đặt",
+ "rows": [
+  {
+   "cong_suat": "50W",
+   "ma": "CHIP-MDS050T-PL42V",
+   "gia": "340.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://thanhdatled.com/wp-content/uploads/2023/10/chip-led-smd-module-bridgelux-insde-50w.png",
+   "ten": "Chipled Module SMD 50W Philips Inside - Trắng: Input 42V (đã cầu đấu)"
+  },
+  {
+   "cong_suat": "50W",
+   "ma": "CHIP-MDS050M-PL42V",
+   "gia": "340.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://thanhdatled.com/wp-content/uploads/2023/10/chip-led-smd-module-bridgelux-insde-50w.png",
+   "ten": "Chipled Module SMD 50W Philips Inside - Trung tính: Input 42V (đã cầu đấu)"
+  },
+  {
+   "cong_suat": "50W",
+   "ma": "CHIP-MDS050V-PL42V",
+   "gia": "340.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://thanhdatled.com/wp-content/uploads/2023/10/chip-led-smd-module-bridgelux-insde-50w.png",
+   "ten": "Chipled Module SMD 50W Philips Inside - Vàng: Input 42V (đã cầu đấu)"
+  },
+  {
+   "cong_suat": "50W",
+   "ma": "CHIP-MDS050T-BR32V",
+   "gia": "270.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://tdllighting.com/wp-content/uploads/2022/12/chip-led-smd-module-bridgelux-insde-50w.png",
+   "ten": "Chipled Module SMD 50W Bridgelux Inside - Trắng: Input 32V"
+  },
+  {
+   "cong_suat": "50W",
+   "ma": "CHIP-MDS050M-BR32V",
+   "gia": "270.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://tdllighting.com/wp-content/uploads/2022/12/chip-led-smd-module-bridgelux-insde-50w.png",
+   "ten": "Chipled Module SMD 50W Bridgelux Inside - Trung tính: Input 32V"
+  },
+  {
+   "cong_suat": "50W",
+   "ma": "CHIP-MDS050V-BR32V",
+   "gia": "270.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://tdllighting.com/wp-content/uploads/2022/12/chip-led-smd-module-bridgelux-insde-50w.png",
+   "ten": "Chipled Module SMD 50W Bridgelux Inside - Vàng: Input 32V"
+  },
+  {
+   "cong_suat": "50W",
+   "ma": "CHIP-MDC050T-PL32V",
+   "gia": "470.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSEwwlpiFEt335hoWdxiipjvnKCAGnjRmQeQmV-5Md0bljSsKmw4mJQ33ZT&s=10",
+   "ten": "Chipled COB 50W Philips Inside - Trắng: Input 32V (đã cầu đấu)"
+  },
+  {
+   "cong_suat": "50W",
+   "ma": "CHIP-MDC050M-PL32V",
+   "gia": "470.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSEwwlpiFEt335hoWdxiipjvnKCAGnjRmQeQmV-5Md0bljSsKmw4mJQ33ZT&s=10",
+   "ten": "Chipled COB 50W Philips Inside - Trung tính: Input 32V (đã cầu đấu)"
+  },
+  {
+   "cong_suat": "50W",
+   "ma": "CHIP-MDC050V-PL32V",
+   "gia": "470.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSEwwlpiFEt335hoWdxiipjvnKCAGnjRmQeQmV-5Md0bljSsKmw4mJQ33ZT&s=10",
+   "ten": "Chipled COB 50W Philips Inside - Vàng: Input 32V (đã cầu đấu)"
+  },
+  {
+   "cong_suat": "10W",
+   "ma": "CHIP-COB010T-TF32V",
+   "gia": "20.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://ledthanhdat.com/wp-content/uploads/2025/05/HTB1jaYqKeOSBuNjy0Fd762DnVXau.png",
+   "ten": "Chipled COB 10W kiểu TF - Trắng: Input 32Vdc"
+  },
+  {
+   "cong_suat": "10W",
+   "ma": "CHIP-COB010M-TF32V",
+   "gia": "20.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://ledthanhdat.com/wp-content/uploads/2025/05/HTB1jaYqKeOSBuNjy0Fd762DnVXau.png",
+   "ten": "Chipled COB 10W kiểu TF - Trung tính: Input 32Vdc"
+  },
+  {
+   "cong_suat": "10W",
+   "ma": "CHIP-COB010V-TF32V",
+   "gia": "20.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://ledthanhdat.com/wp-content/uploads/2025/05/HTB1jaYqKeOSBuNjy0Fd762DnVXau.png",
+   "ten": "Chipled COB 10W kiểu TF - Vàng: Input 32Vdc"
+  },
+  {
+   "cong_suat": "20W",
+   "ma": "CHIP-COB020T-TF32V",
+   "gia": "40.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://ledthanhdat.com/wp-content/uploads/2025/05/H13b851ee68c645abbe7b598dc305740eH.jpg_720x720q50.jpg",
+   "ten": "Chipled COB 20W kiểu TF - Trắng: Input 32Vdc"
+  },
+  {
+   "cong_suat": "20W",
+   "ma": "CHIP-COB020M-TF32V",
+   "gia": "40.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://ledthanhdat.com/wp-content/uploads/2025/05/H13b851ee68c645abbe7b598dc305740eH.jpg_720x720q50.jpg",
+   "ten": "Chipled COB 20W kiểu TF - Trung tính: Input 32Vdc"
+  }
+ ]
+}

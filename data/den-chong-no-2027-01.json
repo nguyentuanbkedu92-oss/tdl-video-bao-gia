@@ -1,0 +1,126 @@
+{
+ "danh_muc": "Đèn chống nổ",
+ "thang": "1/2027",
+ "ngay_gia": "28/12/2026",
+ "nguon_gia": "Bảng giá 2027 (giá bán lẻ), thanhdatled.com",
+ "dong_nguon_gia": "Giá bán lẻ Bảng giá 2027, mã nào thiếu lấy giá website",
+ "cot_ma": "MÃ SẢN PHẨM",
+ "dong_gia_chot": "Giá bán lẻ Bảng giá 2027 ngày 28/12/2026",
+ "dong_nguon_mo_ta": "Giá bán lẻ theo Bảng giá 2027 ngày 28/12/2026; mã nào bảng giá thiếu giá thì lấy giá website hiển thị. Cấu hình khác nhắn Zalo báo giá theo mã.",
+ "ghi_chu_trang1": "Chọn đúng công suất + cấu hình theo nhu cầu thực tế",
+ "ghi_chu_trang": "Kiểm tra thông số + tình trạng hàng trước khi đặt",
+ "rows": [
+  {
+   "cong_suat": "50W",
+   "ma": "TDLF-CN50",
+   "gia": "640.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://ledthanhdat.com/wp-content/uploads/2025/03/https3A2F2Fprod-files-secure.s3.us-west-2.amazonaws.com2F98a0c24c-c6c3-4523-929b-d3415ce0be292F01b79876-e654-4d40-8e77-ff3b6bc1bd482F1-1-510x510.jpg",
+   "ten": "Đèn pha led chống nổ"
+  },
+  {
+   "cong_suat": "100W",
+   "ma": "TDLF-CN100",
+   "gia": "1.180.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://ledthanhdat.com/wp-content/uploads/2025/03/https3A2F2Fprod-files-secure.s3.us-west-2.amazonaws.com2F98a0c24c-c6c3-4523-929b-d3415ce0be292Fec8d023b-d1d3-4abd-bc43-baaccd95ee072F1-1-510x510.jpg",
+   "ten": "Đèn pha led chống nổ"
+  },
+  {
+   "cong_suat": "150W",
+   "ma": "TDLF-CN150",
+   "gia": "1.900.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://ledthanhdat.com/wp-content/uploads/2025/03/https3A2F2Fprod-files-secure.s3.us-west-2.amazonaws.com2F98a0c24c-c6c3-4523-929b-d3415ce0be292F2a2b86b6-97fe-46a6-a802-ff1324d1c3e32Fccn150-1-510x510.jpg",
+   "ten": "Đèn pha led chống nổ"
+  },
+  {
+   "cong_suat": "200W",
+   "ma": "TDLF-CN200",
+   "gia": "2.280.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://ledthanhdat.com/wp-content/uploads/2025/03/https3A2F2Fprod-files-secure.s3.us-west-2.amazonaws.com2F98a0c24c-c6c3-4523-929b-d3415ce0be292Ff171e5d7-bf18-4353-a0a3-f5bd91804a242Fden-pha-led-ngoai-troi-200w-pha-chong-no-hkled-1-510x510.jpg",
+   "ten": "Đèn pha led chống nổ"
+  },
+  {
+   "cong_suat": "300W",
+   "ma": "TDLF-CN300",
+   "gia": "2.880.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://ledthanhdat.com/wp-content/uploads/2025/03/O1CN018bEV0324cI7R5Cfw5_2215998947411-0-cib-1-510x510.jpg",
+   "ten": "Đèn pha led chống nổ"
+  },
+  {
+   "cong_suat": "400W",
+   "ma": "TDLF-CN400",
+   "gia": "3.610.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://ledthanhdat.com/wp-content/uploads/2025/03/9190647871_373876902-1-510x510.jpg",
+   "ten": "Đèn pha led chống nổ"
+  },
+  {
+   "cong_suat": "500W",
+   "ma": "TDLF-CN500",
+   "gia": "4.350.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://ledthanhdat.com/wp-content/uploads/2025/03/O1CN01Tkrph726IG6JmDJ15_2217706687638-0-cib-1-510x510.jpg",
+   "ten": "Đèn pha led chống nổ"
+  },
+  {
+   "cong_suat": "50W",
+   "ma": "TDFCN-EX2/50",
+   "gia": "1.270.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://ledthanhdat.com/wp-content/uploads/2025/03/O1CN01OFaRTf1mTtogvG2Fb_2214528344956-0-cib-1-510x510.jpg",
+   "ten": "Đèn pha led chống nổ"
+  },
+  {
+   "cong_suat": "100W",
+   "ma": "TDFCN-EX2/100",
+   "gia": "1.730.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://ledthanhdat.com/wp-content/uploads/2025/03/O1CN01OFaRTf1mTtogvG2Fb_2214528344956-0-cib-1-510x510.jpg",
+   "ten": "Đèn pha led chống nổ"
+  },
+  {
+   "cong_suat": "150W",
+   "ma": "TDFCN-EX2/150",
+   "gia": "2.330.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://ledthanhdat.com/wp-content/uploads/2025/03/O1CN01xyzW2f1nKZAuZy459_3018155071-0-cib-1-510x510.jpg",
+   "ten": "Đèn pha led chống nổ"
+  },
+  {
+   "cong_suat": "200W",
+   "ma": "TDFCN-EX2/200",
+   "gia": "2.540.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://ledthanhdat.com/wp-content/uploads/2025/03/O1CN01PMWYih24GlStTfcvm_2207708857364-0-cib-1-510x510.jpg",
+   "ten": "Đèn pha led chống nổ"
+  },
+  {
+   "cong_suat": "50W",
+   "ma": "TDFCN- EX3/50",
+   "gia": "970.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://ledthanhdat.com/wp-content/uploads/2025/03/O1CN01XYcARb1dBjPEI1qJe_2213225323698-0-cib-1-510x510.jpg",
+   "ten": "Đèn pha led chống nổ"
+  },
+  {
+   "cong_suat": "100W",
+   "ma": "TDFCN- EX3/100",
+   "gia": "1.170.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://ledthanhdat.com/wp-content/uploads/2025/03/O1CN01TCaWKc1qgxZQFI5xO_2204171395526-0-cib-1-510x510.jpg",
+   "ten": "Đèn pha led chống nổ"
+  },
+  {
+   "cong_suat": "150W",
+   "ma": "TDFCN- EX3/150",
+   "gia": "2.060.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://ledthanhdat.com/wp-content/uploads/2025/03/O1CN01AWX3Z41fV5WIJrh7P_1009424011-0-cib-1-510x510.jpg",
+   "ten": "Đèn pha led chống nổ"
+  }
+ ]
+}

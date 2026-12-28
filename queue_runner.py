@@ -53,6 +53,14 @@ def main():
         api("update", {"id": job["id"], "status": "Lỗi", "run_url": RUN_URL,
                        "note": f"Dung video loi: {e}"[:300]}, token)
         raise
+    # Luu dau ra len R2 app truoc (khong can secret), Drive la ban chinh.
+    try:
+        from render import upload_output
+        upload_output(job["id"].lower(), "output")
+    except Exception as e:
+        print(f"[output] {e}")
+    r2_url = ("https://tdl-app.pages.dev/bao-gia-api?action=output&id="
+              + job["id"].lower() + "&kind=mp4")
     from drive_upload import upload_video
     drive_url = None
     try:
@@ -60,9 +68,9 @@ def main():
     except Exception as e:  # noqa: BLE001
         print(f"[drive] Upload loi: {e}")
     api("update", {"id": job["id"], "status": "Xong", "run_url": RUN_URL,
-                   "drive_url": drive_url or "",
+                   "drive_url": drive_url or r2_url,
                    "note": ("Video da luu Drive, san sang nap YouTube" if drive_url
-                            else "Video o Artifacts; chua co secret OAuth Drive de luu Drive")}, token)
+                            else "Video da luu R2 app, xem tai link; chua co secret OAuth Drive de luu Drive")}, token)
     print(f"DONE job {job['id']}")
     return 0
 

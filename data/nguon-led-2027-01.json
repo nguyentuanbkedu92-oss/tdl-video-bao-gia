@@ -1,0 +1,126 @@
+{
+ "danh_muc": "Nguồn Philips",
+ "thang": "1/2027",
+ "ngay_gia": "28/12/2026",
+ "nguon_gia": "Bảng giá 2027 (giá bán lẻ), thanhdatled.com",
+ "dong_nguon_gia": "Giá bán lẻ Bảng giá 2027, mã nào thiếu lấy giá website",
+ "cot_ma": "MÃ SẢN PHẨM",
+ "dong_gia_chot": "Giá bán lẻ Bảng giá 2027 ngày 28/12/2026",
+ "dong_nguon_mo_ta": "Giá bán lẻ theo Bảng giá 2027 ngày 28/12/2026; mã nào bảng giá thiếu giá thì lấy giá website hiển thị. Cấu hình khác nhắn Zalo báo giá theo mã.",
+ "ghi_chu_trang1": "Chọn đúng công suất + cấu hình theo nhu cầu thực tế",
+ "ghi_chu_trang": "Kiểm tra thông số + tình trạng hàng trước khi đặt",
+ "rows": [
+  {
+   "cong_suat": "50W",
+   "ma": "DPL-PL-AOC50W-NHUA",
+   "gia": "370.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://denledduan.com/wp-content/uploads/2023/04/nguon-driver-den-led-Philips-50w-AOC.png",
+   "ten": "Nguồn điện PHILIP XITANIUM 50W - 220~240Vac 50/60Hz; Out 30~42VDC (Nguồn Philips vỏ nhựa)"
+  },
+  {
+   "cong_suat": "50W",
+   "ma": "DPL-PL-AOC50W",
+   "gia": "550.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://denledduan.com/wp-content/uploads/2023/04/nguon-driver-den-led-Philips-65w-AOC-XITANIUM.png",
+   "ten": "Nguồn điện PHILIP XITANIUM 50W (Xi EP 40W 0.7-1.05A WL I90) - 220~240Vac 50/60Hz; Out 30~4"
+  },
+  {
+   "cong_suat": "65W",
+   "ma": "DPL-PL-AOC65W",
+   "gia": "780.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://denledduan.com/wp-content/uploads/2023/04/nguon-driver-den-led-Philips-65w-AOC-XITANIUM.png",
+   "ten": "Nguồn điện PHILIP XITANIUM 65W (Xi EP LV 65W 0.9-2.2A WL I120) - 110-277Vac 50/60Hz; Out 2"
+  },
+  {
+   "cong_suat": "100W",
+   "ma": "DPL-PL-AOC100W",
+   "gia": "910.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://denledduan.com/wp-content/uploads/2023/04/nguon-driver-den-led-Philips-100w-AOC-XITANIUM-driver-den-led-Philips-65w-AOC-XITANIUM.png",
+   "ten": "Nguồn điện PHILIP XITANIUM 100W (Xi EP LV 100W 1.3-3.4A WL I155) - 110~277Vac 50/60Hz; Out"
+  },
+  {
+   "cong_suat": "150W",
+   "ma": "DPL-PL-AOC150W",
+   "gia": "940.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://denledduan.com/wp-content/uploads/2023/04/nguon-driver-den-led-Philips-150w-AOC-XITANIUM.png",
+   "ten": "Nguồn điện PHILIP XITANIUM 150W (Xi EP LV 150W 2.0-5.0A WL I175) 110~277Vac 50/60Hz; Out 2"
+  },
+  {
+   "cong_suat": "200W",
+   "ma": "DPL-PL-AOC200W",
+   "gia": "1.120.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://denledduan.com/wp-content/uploads/2023/04/nguon-driver-den-led-Philips-200w-AOC-XITANIUM.png",
+   "ten": "Nguồn điện PHILIP XITANIUM 200W (Xi EP LV 200W 3.0-6.7A WL I195) - 110~277Vac 50/60Hz; Out"
+  },
+  {
+   "cong_suat": "250W",
+   "ma": "DPL-PL-AOC240W",
+   "gia": "1.230.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://denledduan.com/wp-content/uploads/2023/04/nguon-driver-den-led-Philips-240w-AOC-XITANIUM.png",
+   "ten": "Nguồn điện PHILIP XITANIUM 250W (Xi EP LV 250W 4.0-8.3A WL I215) - 110~277Vac 50/60Hz; Out"
+  },
+  {
+   "cong_suat": "65W",
+   "ma": "DPL-PL-DIMXiLP65W",
+   "gia": "830.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://thanhdatled.com/wp-content/uploads/2024/10/65w-tim-0.3-1.05a-scaled-1-600x450.jpg",
+   "ten": "Nguồn điện PHILIP DIM 5 LEVER XITANIUM 65W (Xi LP 65W 0.3-1.05A S1 230V I150) - 110~277Vac"
+  },
+  {
+   "cong_suat": "100W",
+   "ma": "DPL-PL-DIMXiLP100W",
+   "gia": "920.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://thanhdatled.com/wp-content/uploads/2023/10/nguon-driver-den-led-Philips-100w-DIM-5-Cap-XITANIUM-2.png",
+   "ten": "Nguồn điện PHILIP DIM 5 LEVER XITANIUM 100W (Xi LP 100W 0.3-1.05A S1 WL I155) - 110~277Vac"
+  },
+  {
+   "cong_suat": "150W",
+   "ma": "DPL-PL-DIMXiLP150W",
+   "gia": "1.000.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://thanhdatled.com/wp-content/uploads/2024/10/XI-LP-150W-0.3-1.05A-PL-600x450.jpg",
+   "ten": "Nguồn điện PHILIP DIM 5 LEVER XITANIUM 150W (Xi LP 150W 0.3-1.05A S1 WL I175) - 110~277Vac"
+  },
+  {
+   "cong_suat": "200W",
+   "ma": "DPL-PL-DIMXiLP200W",
+   "gia": "1.240.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://thanhdatled.com/wp-content/uploads/2024/10/200w-230V-s1-1.05A-scaled-1-600x450.jpg",
+   "ten": "Nguồn điện PHILIP DIM 5 LEVER XITANIUM 200W (Xi LP 200W 0.3-1.05A S1 WL I195) - 110~277Vac"
+  },
+  {
+   "cong_suat": "250W",
+   "ma": "DPL-PL-DIMXiLP250W",
+   "gia": "1.410.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://ledthanhdat.com/wp-content/uploads/2025/05/250w-510x236.jpg",
+   "ten": "Nguồn điện PHILIP DIM 5 LEVER XITANIUM 250W (Xi LP 250W 0.3-1.05A S1 WL I215) - 110~277Vac"
+  },
+  {
+   "cong_suat": "320W",
+   "ma": "DPL-PL-DIMXiLP320W",
+   "gia": "1.930.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://ledthanhdat.com/wp-content/uploads/2025/05/HTB1LOBvcRGw3KVjSZFw762Q2FXaw-510x594.png",
+   "ten": "Nguồn điện PHILIP DIM 5 LEVER XITANIUM 320W (Xi LP 320W 0.7-2.1A S1 WL AUX I230) - 110~277"
+  },
+  {
+   "cong_suat": "150W",
+   "ma": "DPL-PL-DIMXiLP150W-EU",
+   "gia": "1.350.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://thanhdatled.com/wp-content/uploads/2024/10/O1CN01IXoQim245lwwQ33mJ_11161273-600x520.jpg",
+   "ten": "Nguồn điện PHILIP DIM 5 LEVER XITANIUM 150W (Xi LP 150W 0.3-1.0A S1 230V S240 sXt) - 220~2"
+  }
+ ]
+}

@@ -1,0 +1,126 @@
+{
+ "danh_muc": "Đèn pha LED",
+ "thang": "1/2027",
+ "ngay_gia": "28/12/2026",
+ "nguon_gia": "Bảng giá 2027 (giá bán lẻ), thanhdatled.com",
+ "dong_nguon_gia": "Giá bán lẻ Bảng giá 2027, mã nào thiếu lấy giá website",
+ "cot_ma": "MÃ SẢN PHẨM",
+ "dong_gia_chot": "Giá bán lẻ Bảng giá 2027 ngày 28/12/2026",
+ "dong_nguon_mo_ta": "Giá bán lẻ theo Bảng giá 2027 ngày 28/12/2026; mã nào bảng giá thiếu giá thì lấy giá website hiển thị. Cấu hình khác nhắn Zalo báo giá theo mã.",
+ "ghi_chu_trang1": "Chọn đúng công suất + cấu hình theo nhu cầu thực tế",
+ "ghi_chu_trang": "Kiểm tra thông số + tình trạng hàng trước khi đặt",
+ "rows": [
+  {
+   "cong_suat": "300W",
+   "ma": "TDLF-MKH300N",
+   "gia": "2.740.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://tdllighting.com/wp-content/uploads/2023/07/den-led-module-300w-khung-ng.jpg",
+   "ten": "Đèn pha led module 300w khung hộp ngang"
+  },
+  {
+   "cong_suat": "50W",
+   "ma": "TDFR-C550",
+   "gia": "480.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://tdllighting.com/wp-content/uploads/2022/11/Den-pha-led-chieu-rong-50w-1.png",
+   "ten": "Đèn pha led 50w ip66"
+  },
+  {
+   "cong_suat": "100W",
+   "ma": "TDFR-C5100",
+   "gia": "690.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://tdllighting.com/wp-content/uploads/2022/11/Den-pha-led-roi-ip65-100w.png",
+   "ten": "Đèn pha led 100w ip66"
+  },
+  {
+   "cong_suat": "150W",
+   "ma": "TDFR-C5150",
+   "gia": "1.210.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://tdllighting.com/wp-content/uploads/2022/11/Den-pha-led-roi-ip65-150w-2.png",
+   "ten": "Đèn pha led 150w ip65"
+  },
+  {
+   "cong_suat": "200W",
+   "ma": "TDFR-C5200",
+   "gia": "1.370.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://tdllighting.com/wp-content/uploads/2022/11/Den-pha-led-roi-200w-2.png",
+   "ten": "Đèn pha led 200w ip65"
+  },
+  {
+   "cong_suat": "250W",
+   "ma": "TDFR-C5250",
+   "gia": "1.570.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://tdllighting.com/wp-content/uploads/2022/11/Den-pha-led-roi-ip65-250w-2.png",
+   "ten": "Đèn pha led 250w ip65"
+  },
+  {
+   "cong_suat": "300W",
+   "ma": "TDFR-C5300",
+   "gia": "2.050.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://tdllighting.com/wp-content/uploads/2022/11/Den-pha-led-roi-ip65-300w-2.png",
+   "ten": "Đèn pha led 300w ip65"
+  },
+  {
+   "cong_suat": "400W",
+   "ma": "TDFR-C5400",
+   "gia": "2.530.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://tdllighting.com/wp-content/uploads/2022/11/Den-pha-led-roi-ip65-400w-2.png",
+   "ten": "Đèn pha led 400w ip65"
+  },
+  {
+   "cong_suat": "500W",
+   "ma": "TDFR-C5500",
+   "gia": "3.510.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://tdllighting.com/wp-content/uploads/2022/11/Den-pha-led-roi-ip65-500w-2.png",
+   "ten": "Đèn pha led 500w ip65"
+  },
+  {
+   "cong_suat": "600W",
+   "ma": "TDFR-C5600",
+   "gia": "4.410.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRCCg_qbDm9wQWjkV5U7noHx_RBkcLvODboVWGq0OzwjVpnnf5cLp3IZRpZ&s=10",
+   "ten": "Đèn pha led 600w ip65"
+  },
+  {
+   "cong_suat": "800W",
+   "ma": "TDFR-C5800",
+   "gia": "5.410.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://ledthanhdat.com/wp-content/uploads/2025/03/2-8ae832b6-ab3c-4ea0-a346-71b5d9106c6d-1-247x296.png",
+   "ten": "Đèn pha led 800w ip65"
+  },
+  {
+   "cong_suat": "1000W",
+   "ma": "TDFR-C51000",
+   "gia": "6.130.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTKDn7_NzGK3DmtExAej9gBFvwBOsJStRgKEjYVOk7sxbyNgMDvuRl9thn9&s=10",
+   "ten": "Đèn pha led 1000w ip65"
+  },
+  {
+   "cong_suat": "10W",
+   "ma": "TDLFR10",
+   "gia": "170.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://tdllighting.com/wp-content/uploads/2022/11/Den-pha-led-chieu-rong-10w-2.png",
+   "ten": "Đèn pha led 10w rộng"
+  },
+  {
+   "cong_suat": "20W",
+   "ma": "TDLFR20",
+   "gia": "290.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://tdllighting.com/wp-content/uploads/2022/11/Den-pha-led-chieu-rong-20w.png",
+   "ten": "Đèn pha led 20w rộng"
+  }
+ ]
+}

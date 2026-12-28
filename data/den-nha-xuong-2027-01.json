@@ -1,0 +1,126 @@
+{
+ "danh_muc": "Đèn nhà xưởng",
+ "thang": "1/2027",
+ "ngay_gia": "28/12/2026",
+ "nguon_gia": "Bảng giá 2027 (giá bán lẻ), thanhdatled.com",
+ "dong_nguon_gia": "Giá bán lẻ Bảng giá 2027, mã nào thiếu lấy giá website",
+ "cot_ma": "MÃ SẢN PHẨM",
+ "dong_gia_chot": "Giá bán lẻ Bảng giá 2027 ngày 28/12/2026",
+ "dong_nguon_mo_ta": "Giá bán lẻ theo Bảng giá 2027 ngày 28/12/2026; mã nào bảng giá thiếu giá thì lấy giá website hiển thị. Cấu hình khác nhắn Zalo báo giá theo mã.",
+ "ghi_chu_trang1": "Chọn đúng công suất + cấu hình theo nhu cầu thực tế",
+ "ghi_chu_trang": "Kiểm tra thông số + tình trạng hàng trước khi đặt",
+ "rows": [
+  {
+   "cong_suat": "50W",
+   "ma": "TDL-UFOM350",
+   "gia": "740.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://ledthanhdat.com/wp-content/uploads/2025/03/den-led-nha-xuong-ufo-Philips-m3-50w-1-1-510x510.jpg",
+   "ten": "Đèn nhà xưởng SMD M3 PL"
+  },
+  {
+   "cong_suat": "100W",
+   "ma": "TDL-UFOM3100",
+   "gia": "790.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://ledthanhdat.com/wp-content/uploads/2025/03/den-led-nha-xuong-ufo-Philips-m3-100w-6-1-510x510.jpg",
+   "ten": "Đèn nhà xưởng SMD M3 PL"
+  },
+  {
+   "cong_suat": "150W",
+   "ma": "TDL-UFOM3150",
+   "gia": "1.080.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://ledthanhdat.com/wp-content/uploads/2025/03/den-led-nha-xuong-ufo-Philips-m3-100w-6-1-510x510.jpg",
+   "ten": "Đèn nhà xưởng SMD M3 PL"
+  },
+  {
+   "cong_suat": "200W",
+   "ma": "TDL-UFOM3200",
+   "gia": "1.280.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://ledthanhdat.com/wp-content/uploads/2025/03/den-led-nha-xuong-ufo-Philips-m3-250w-6-1-510x510.jpg",
+   "ten": "Đèn nhà xưởng SMD M3 PL"
+  },
+  {
+   "cong_suat": "250W",
+   "ma": "TDL-UFOM3250",
+   "gia": "1.880.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://ledthanhdat.com/wp-content/uploads/2025/03/den-led-nha-xuong-ufo-Philips-m3-250w-6-1-510x510.jpg",
+   "ten": "Đèn nhà xưởng SMD M3 PL"
+  },
+  {
+   "cong_suat": "50W",
+   "ma": "TDL-UFOM3C50",
+   "gia": "890.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://photos.fife.usercontent.google.com/pw/AP1GczM0EkTwkpmAljmUXJiCHzQcjKqpvhwB_nLWadnQ1RvC0ZklHP-tFmI1=w800-h800-s-no-gm?authuser=1",
+   "ten": "Đèn nhà xưởng SMD M3 PL"
+  },
+  {
+   "cong_suat": "100W",
+   "ma": "TDL-UFOM3C100",
+   "gia": "940.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://photos.fife.usercontent.google.com/pw/AP1GczM0EkTwkpmAljmUXJiCHzQcjKqpvhwB_nLWadnQ1RvC0ZklHP-tFmI1=w800-h800-s-no-gm?authuser=1",
+   "ten": "Đèn nhà xưởng SMD M3 PL"
+  },
+  {
+   "cong_suat": "150W",
+   "ma": "TDL-UFOM3C150",
+   "gia": "1.260.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://photos.fife.usercontent.google.com/pw/AP1GczMyJbDdAIHTpIwxylAmFWfMssmEFOrioRypITyY1PJkInfxYFQZqj6g=w800-h800-s-no-gm?authuser=1",
+   "ten": "Đèn nhà xưởng SMD M3 PL"
+  },
+  {
+   "cong_suat": "200W",
+   "ma": "TDL-UFOM3C200",
+   "gia": "1.490.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://photos.fife.usercontent.google.com/pw/AP1GczNPjSGTeh6dCJSXFuNnTKrhMTgrk_cy69_w6RVtbOpJt2kpIpfIyRmx=w800-h800-s-no-gm?authuser=1",
+   "ten": "Đèn nhà xưởng SMD M3 PL"
+  },
+  {
+   "cong_suat": "250W",
+   "ma": "TDL-UFOM3C250",
+   "gia": "2.130.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://photos.fife.usercontent.google.com/pw/AP1GczNPjSGTeh6dCJSXFuNnTKrhMTgrk_cy69_w6RVtbOpJt2kpIpfIyRmx=w800-h800-s-no-gm?authuser=1",
+   "ten": "Đèn nhà xưởng SMD M3 PL"
+  },
+  {
+   "cong_suat": "50W",
+   "ma": "TDLXC-D50",
+   "gia": "530.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://ledthanhdat.com/wp-content/uploads/2025/03/https3A2F2Fprod-files-secure.s3.us-west-2.amazonaws.com2F98a0c24c-c6c3-4523-929b-d3415ce0be292F59ece039-4d66-4e54-8759-ee19eb43fa622Fden-nha-xuong-50w-hkled-1-510x510.jpg",
+   "ten": "Đèn nhà xưởng highbay"
+  },
+  {
+   "cong_suat": "80W",
+   "ma": "TDLXC-D80",
+   "gia": "810.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://ledthanhdat.com/wp-content/uploads/2025/03/https3A2F2Fprod-files-secure.s3.us-west-2.amazonaws.com2F98a0c24c-c6c3-4523-929b-d3415ce0be292F1f52fbad-73cd-4daa-91b5-b4dbba9151ec2F1-1-510x510.jpg",
+   "ten": "Đèn nhà xưởng highbay"
+  },
+  {
+   "cong_suat": "100W",
+   "ma": "TDLXC-D100-1",
+   "gia": "840.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://ledthanhdat.com/wp-content/uploads/2025/03/https3A2F2Fprod-files-secure.s3.us-west-2.amazonaws.com2F98a0c24c-c6c3-4523-929b-d3415ce0be292F1f52fbad-73cd-4daa-91b5-b4dbba9151ec2F1-1.jpg",
+   "ten": "Đèn nhà xưởng highbay 1 mắt"
+  },
+  {
+   "cong_suat": "100W",
+   "ma": "TDLXC-D100",
+   "gia": "890.000đ",
+   "nguon": "Bảng giá",
+   "anh": "https://tdllighting.com/wp-content/uploads/2022/11/den-xuong-led-highbay-100w-2-mat.png",
+   "ten": "Đèn nhà xưởng highbay 2 mắt"
+  }
+ ]
+}
