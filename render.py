@@ -267,9 +267,10 @@ def upload_output(slug_id, outdir):
     """
     url = os.environ.get("ACTIONS_ID_TOKEN_REQUEST_URL", "")
     token = os.environ.get("ACTIONS_ID_TOKEN_REQUEST_TOKEN", "")
+    print(f"[output] oidc_url={'co' if url else 'THIEU'} "
+          f"oidc_token={'co' if token else 'THIEU'}", flush=True)
     if not url or not token:
-        print("[output] khong co OIDC, bo qua luu R2", flush=True)
-        return
+        raise RuntimeError("thieu OIDC env de luu dau ra R2")
     try:
         req = urllib.request.Request(
             url + "&audience=tdl-video-bao-gia",
@@ -290,7 +291,14 @@ def upload_output(slug_id, outdir):
                 print(f"[output] {slug_id}.{kind}: {r.read().decode()[:200]}",
                       flush=True)
     except Exception as e:  # noqa: BLE001
-        print(f"[output] luu R2 loi: {e}", flush=True)
+        body = ""
+        if hasattr(e, "read"):
+            try:
+                body = e.read().decode()[:300]
+            except Exception:  # noqa: BLE001
+                pass
+        print(f"[output] luu R2 loi: {e} {body}", flush=True)
+        raise
 
 
 def render_one(data_file, outdir="output"):
