@@ -26,3 +26,11 @@ Mỗi video là một file JSON trong thư mục `data/`: danh mục, tháng, ng
 Video dựng xong tự upload MP4 + thumbnail + mo-ta.txt lên Drive thư mục `Video đầu ra/Video Báo Giá/<danh mục>-<tháng>/` như hệ làm video ảnh, link Drive ghi về hàng đợi/Sheet và hiện trong TDL App; Artifacts chỉ là bản phụ. Cần 3 secret trong repo Settings → Secrets and variables → Actions: `OAUTH_CLIENT_ID`, `OAUTH_CLIENT_SECRET`, `OAUTH_REFRESH_TOKEN` (cùng bộ OAuth Drive hệ video ảnh, Tuấn tự điền, không gửi qua chat). Chưa có secret thì video vẫn dựng và nằm Artifacts, trạng thái ghi rõ chưa lưu Drive.
 
 Tiêu đề YouTube tự sinh `Báo giá <danh mục> tháng <m>/<năm> | <mã trọng tâm>` tối đa 100 ký tự, Tuấn sửa tay trong app. Mô tả + bình luận ghim trong mo-ta.txt liệt kê đủ toàn bộ mã kèm công suất và giá.
+
+## Tuấn tự làm hằng tháng, không phụ thuộc Muse
+
+1. Mở TDL App → Làm video → Video báo giá → xem **Kế hoạch tháng**, bấm **Tạo phần tiếp theo** của danh mục đến hạn (hệ tự lấy mã chưa chạy, không lặp mã tháng trước).
+2. Chọn lựa chọn nguồn giá (mặc định Bảng giá trước, thiếu lấy website), xem trước bảng giá, sửa giá/ảnh/tiêu đề nếu cần.
+3. Bấm **Tạo video báo giá**, chờ trạng thái Xong + link Drive ngay dưới nút, mở video kiểm tra.
+4. Kiểm Sheet tab `VIDEO_DA_DUNG`: video mới có dòng Cho_dang + LoaiDen + kênh đích; phân bổ kênh theo LoaiDen như hệ video ảnh. Muốn đăng ngay hôm nay: đưa dòng vào đầu hàng Cho_dang của tab `Kenh_X_Dai` đúng kênh và ghi `NGUON_DAI` Done + kênh nhận để chống trùng ID Drive.
+5. Cài một lần còn thiếu: (a) 3 secret OAuth Drive ở mục trên; (b) Apps Script đồng bộ Sheet trong `apps-script/Code.gs`. Chưa cài đủ 2 bước này thì vòng app → GitHub → Drive → Sheet chưa tự trọn.
