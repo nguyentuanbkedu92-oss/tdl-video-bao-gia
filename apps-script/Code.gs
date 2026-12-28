@@ -97,8 +97,8 @@ function dongBo() {
 // quyen Google cua Tuan. Job Xong co link R2 (bao-gia-api?action=output)
 // -> tu tai mp4/png/txt ve luu Drive Video dau ra/Video Bao Gia/<nam-thang>/
 // <danh muc>/ bang DriveApp -> ghi VIDEO_DA_DUNG (chong trung ID Drive)
-// -> nap NGUON_DAI Sheet YouTube He 1 theo LoaiDen. Chong no chua co kenh:
-// chi vao kho Cho_dang.
+// -> nap NGUON_DAI Sheet YouTube He 1 theo LoaiDen. Tuan chot 28/12/2026:
+// LoaiDen Den chong no gan Kenh_I (cong nghiep gan nhat).
 var YOUTUBE_HE1_ID = '1lYo2_8cJfw8O8_GpKiAOrRd_-koh0eb_BxtCKkRmbDs';
 var MAP_LOAI_DEN = {
   'Nguồn DONE': ['Nguondone', 'Kenh_B_Dai'],
@@ -108,7 +108,7 @@ var MAP_LOAI_DEN = {
   'Đèn nhà xưởng': ['Đèn led nhà xưởng', 'Kenh_I_Dai'],
   'Đèn âm trần / panel / spotlight': ['Đèn âm trần TDL', 'Kenh_G_Dai'],
   'Đèn âm trần panel spotlight': ['Đèn âm trần TDL', 'Kenh_G_Dai'],
-  'Đèn chống nổ': ['Đèn chống nổ', ''],
+  'Đèn chống nổ': ['Đèn chống nổ', 'Kenh_I_Dai'],
   'Đèn sân vườn / chiếu cây': ['Đèn chiếu cây TDL', 'Kenh_E_Dai'],
   'Đèn sân vườn chiếu cây': ['Đèn chiếu cây TDL', 'Kenh_E_Dai'],
   'Nguồn LED': ['Nguồn philips', 'Kenh_B_Dai'],
