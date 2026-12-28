@@ -61,16 +61,11 @@ def main():
         print(f"[output] {e}")
     r2_url = ("https://tdl-app.pages.dev/bao-gia-api?action=output&id="
               + job["id"].lower() + "&kind=mp4")
-    from drive_upload import upload_video
-    drive_url = None
-    try:
-        drive_url = upload_video(job)
-    except Exception as e:  # noqa: BLE001
-        print(f"[drive] Upload loi: {e}")
+    # Drive do Apps Script trong Sheet tu luu bang quyen Tuan (DriveApp),
+    # khong can OAUTH_CLIENT_ID/SECRET/REFRESH_TOKEN o GitHub nua.
     api("update", {"id": job["id"], "status": "Xong", "run_url": RUN_URL,
-                   "drive_url": drive_url or r2_url,
-                   "note": ("Video da luu Drive, san sang nap YouTube" if drive_url
-                            else "Video da luu R2 app, xem tai link; chua co secret OAuth Drive de luu Drive")}, token)
+                   "drive_url": r2_url,
+                   "note": "Video da luu R2 app; Apps Script Sheet tu tai ve luu Drive + ghi kho + nap kenh"}, token)
     print(f"DONE job {job['id']}")
     return 0
 
