@@ -199,7 +199,11 @@ function xacNhanDaLuuDrive(job, driveUrl, info) {
   try {
     var res = UrlFetchApp.fetch('https://tdl-app.pages.dev/bao-gia-api', {
       method: 'post', contentType: 'application/json', muteHttpExceptions: true,
-      headers: { Authorization: 'Bearer ' + ScriptApp.getIdentityToken() },
+      // getIdentityToken() tra null khi scope openid chua cap trong
+      // phien chay nay; dung OAuth access token, API xac thuc thang
+      // voi Google tokeninfo/userinfo dung email chu tai khoan.
+      headers: { Authorization: 'Bearer ' +
+        (ScriptApp.getIdentityToken() || ScriptApp.getOAuthToken()) },
       payload: JSON.stringify(Object.assign({ action: 'confirm-drive-saved',
         id: job.id, drive_url: driveUrl }, info || {}))
     });
