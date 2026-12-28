@@ -11,6 +11,7 @@ import asyncio
 import io
 import json
 import os
+import re
 import subprocess
 import sys
 import urllib.request
@@ -45,6 +46,31 @@ def font(size, bold=True):
     return ImageFont.truetype(
         font_path(FONT_CANDIDATES_BOLD if bold else FONT_CANDIDATES_REG), size)
 
+
+def _watt(row):
+    m=re.search(r"\d+(?:\.\d+)?",str(row.get("cong_suat","")))
+    return float(m.group()) if m else 0
+
+def _family(ma):
+    return re.sub(r"[-/]?\d+(?:\.\d+)?[A-Z]*$","",re.sub(r"-RGB$","",str(ma),flags=re.I),flags=re.I)
+
+def sort_rows(rows):
+    """Het mot mau/ho roi sang mau khac; trong mau cong suat nho->lon."""
+    fam_order={}
+    for i,r in enumerate(rows):
+        fam_order.setdefault(_family(r.get("ma","")),i)
+    return sorted(rows,key=lambda r:(fam_order[_family(r.get("ma",""))],_watt(r),str(r.get("ma",""))))
+
+def watt_range(rows):
+    vals=[r for r in rows if _watt(r)>0]
+    if not vals: return rows[0]["cong_suat"]+" – "+rows[-1]["cong_suat"]
+    lo=min(vals,key=_watt); hi=max(vals,key=_watt)
+    return lo["cong_suat"] if lo is hi else lo["cong_suat"]+" – "+hi["cong_suat"]
+
+CTA="Chụp mã gửi Zalo 0986474671 để báo giá/chốt đơn"
+def clean_note(text):
+    text=str(text or "")
+    return CTA if ("tồn kho" in text or "tương thích" in text) else text
 
 def base():
     img = Image.new("RGB", (W, H), NAVY)
@@ -108,7 +134,8 @@ def paste_contain(base_img, src, box):
 
 
 def make_slides(data, outdir):
-    rows = data["rows"]
+    rows = sort_rows(data["rows"])
+    data["rows"]=rows
     slides = []
     img, d = base()
     title = f"BẢNG GIÁ {data['danh_muc'].upper()}"
@@ -117,7 +144,7 @@ def make_slides(data, outdir):
         size -= 6
     center(d, 240, title, size)
     center(d, 385, f"Tháng {data['thang']}", 92, fill=ORANGE)
-    center(d, 525, f"{len(rows)} mã phổ biến  •  {rows[0]['cong_suat']} – {rows[-1]['cong_suat']}",
+    center(d, 525, f"{len(rows)} mã phổ biến  •  {watt_range(rows)}",
            56, fill=LIGHT, bold=False)
     hero = fetch_image(data.get("anh_dai_dien") or
                        next((r.get("anh") for r in rows if r.get("anh")), ""))
@@ -136,14 +163,14 @@ def make_slides(data, outdir):
     pages = [rows[i:i + 5] for i in range(0, len(rows), 5)]
     for pi, page in enumerate(pages):
         img, d = base()
-        d.text((70, 142), f"{data['danh_muc']} {page[0]['cong_suat']} – {page[-1]['cong_suat']}",
+        d.text((70, 142), f"{data['danh_muc']} {watt_range(page)}",
                font=font(62), fill=WHITE)
         x0, x1, y = 70, W - 70, 228
         co_anh = any(r.get("anh") for r in page)
         cot_cs = x0 + 230 if co_anh else x0 + 40
         cot_ma = x0 + 620 if co_anh else x0 + 470
         d.rounded_rectangle([x0, y, x1, y + 68], radius=16, fill=ORANGE)
-        headers = [(cot_cs, "CÔNG SUẤT"), (cot_ma, data.get("cot_ma", "MÃ NGUỒN")),
+        headers = [(cot_cs, "CÔNG SUẤT"), (cot_ma, "MÃ SẢN PHẨM"),
                    (x1 - 430, "GIÁ BÁN")]
         if co_anh:
             headers.insert(0, (x0 + 40, "ẢNH"))
@@ -163,9 +190,9 @@ def make_slides(data, outdir):
             d.text((x1 - 40 - d.textlength(r["gia"], font=f), y + 21), r["gia"],
                    font=f, fill=ORANGE)
             y += 114
-        note = (data.get("ghi_chu_trang1", "Chọn đúng dòng điện + điện áp ra theo chip LED, không chỉ nhìn công suất")
+        note = (clean_note(data.get("ghi_chu_trang1", CTA))
                 if pi == 0 else
-                data.get("ghi_chu_trang", "Kiểm tra tương thích + tồn kho trước khi đặt hàng"))
+                clean_note(data.get("ghi_chu_trang", CTA)))
         center(d, y + 18, note, 40, fill=LIGHT, bold=False)
         p = os.path.join(outdir, f"slide{pi + 2}.png"); img.save(p); slides.append(p)
 
@@ -173,14 +200,14 @@ def make_slides(data, outdir):
     center(d, 210, "CHỐT GIÁ NHANH QUA ZALO", 84)
     lines = [data.get("dong_gia_chot", f"Giá bán hiện trên web ngày {data['ngay_gia']}"),
              "Mua số lượng / mua sỉ: nhắn Zalo để báo giá riêng",
-             "Kiểm tra tồn kho + tương thích dòng/áp trước khi chốt"]
+             CTA]
     y = 380
     for line in lines:
         center(d, y, "•  " + line, 50, fill=LIGHT, bold=False)
         y += 92
     d.rounded_rectangle([W / 2 - 560, 700, W / 2 + 560, 860], radius=28, fill=ORANGE)
     center(d, 728, f"Zalo: {ZALO}", 84)
-    center(d, 905, "Chụp màn hình mã cần mua gửi kèm số lượng", 44, bold=False)
+    center(d, 905, CTA, 44, bold=False)
     p = os.path.join(outdir, f"slide{len(slides) + 1}.png"); img.save(p); slides.append(p)
     return slides
 
@@ -226,36 +253,30 @@ def make_title(data):
     """Bao gia <danh muc> thang <m>/<nam> | <ma trong tam>, toi da 100 ky tu."""
     prefix = f"Báo giá {data['danh_muc']} tháng {data['thang']} | "
     rows = data["rows"]
-    order = []
-    for i in (0, len(rows) // 3, 2 * len(rows) // 3, len(rows) - 1):
-        if i not in order:
-            order.append(i)
-    order += [i for i in range(len(rows)) if i not in order]
-    chosen = []
-    for i in order:
-        cand = prefix + ", ".join(chosen + [rows[i]["ma"]])
-        if len(cand) <= 100:
-            chosen.append(rows[i]["ma"])
+    chosen=[]
+    for r in rows:
+        cand=prefix+", ".join(chosen+[r["ma"]])
+        if len(cand)<=100: chosen.append(r["ma"])
     return prefix + ", ".join(chosen)
 
 
 def generic_scripts(data, n_slides):
-    rows = data["rows"]
+    rows = sort_rows(data["rows"])
     scripts = [
         f"Thành Đạt LED báo giá {data['danh_muc']} tháng {data['thang']}. "
-        f"{len(rows)} mã phổ biến từ {rows[0]['cong_suat']} đến {rows[-1]['cong_suat']}, "
+        f"{len(rows)} mã phổ biến từ {watt_range(rows).replace(' – ',' đến ')}, "
         "giá bán lẻ theo bảng giá Thành Đạt. Anh em xem bảng giá trên màn hình, "
         "cần mã nào chụp lại gửi Zalo."]
     pages = [rows[i:i + 5] for i in range(0, len(rows), 5)]
     for page in pages:
         scripts.append(
-            f"Nhóm {page[0]['cong_suat']} đến {page[-1]['cong_suat']}. "
+            f"Nhóm {watt_range(page).replace(' – ',' đến ')}. "
             "Giá từng mã hiện rõ trên màn hình. Lưu ý chọn đúng thông số "
-            "theo nhu cầu thực tế, không chỉ nhìn công suất.")
+            "theo nhu cầu thực tế. Chụp mã gửi Zalo để báo giá và chốt đơn.")
     scripts.append(
         f"Giá trên là giá bán lẻ bảng giá Thành Đạt ngày {data.get('ngay_gia', '')}. "
         "Mua số lượng hoặc mua sỉ, nhắn Zalo không chín tám sáu, bốn bảy bốn, "
-        "sáu bảy một để Thành Đạt báo giá riêng và kiểm tra tồn kho trước khi chốt.")
+        "sáu bảy một để Thành Đạt báo giá và chốt đơn.")
     return scripts[:n_slides]
 
 
@@ -305,12 +326,13 @@ def upload_output(slug_id, outdir):
 def render_one(data_file, outdir="output"):
     with open(data_file, encoding="utf-8") as f:
         data = json.load(f)
+    data["rows"]=sort_rows(data["rows"])
     if not data.get("tieu_de_video"):
         data["tieu_de_video"] = make_title(data)
     assert len(data["tieu_de_video"]) <= 100, "tieu de YouTube vuot 100 ky tu"
     os.makedirs(outdir, exist_ok=True)
     slides = make_slides(data, outdir)
-    scripts = data.get("giong_doc") or []
+    scripts=[clean_note(x) if ("tồn kho" in str(x) or "tương thích" in str(x)) else x for x in (data.get("giong_doc") or [])]
     if len(scripts) != len(slides):
         scripts = generic_scripts(data, len(slides))
 
@@ -340,8 +362,8 @@ def render_one(data_file, outdir="output"):
     mo_ta = (f"Báo giá {data['danh_muc']} tháng {data['thang']} tại Thành Đạt LED.\n"
              + data.get("dong_nguon_mo_ta", f"Giá bán hiện trên web {data['nguon_gia']} ngày {data['ngay_gia']}.") + "\n\n"
              f"BẢNG GIÁ ĐẦY ĐỦ:\n{bang}\n\n"
-             f"Mua số lượng/mua sỉ nhắn Zalo {ZALO} để báo giá riêng và kiểm tra tồn kho. "
-             "Kiểm tra tương thích thông số trước khi đặt hàng.")
+             f"Chụp mã gửi Zalo {ZALO} để báo giá/chốt đơn. "
+             "Mua số lượng/mua sỉ nhắn Zalo để báo giá riêng.")
     ghim = (f"Báo giá {data['danh_muc']} tháng {data['thang']} — đủ mã:\n{bang}\n"
             f"Chụp màn hình mã cần mua gửi Zalo {ZALO} kèm số lượng để chốt giá.")
     with open(os.path.join(outdir, "mo-ta.txt"), "w", encoding="utf-8") as f:
