@@ -159,7 +159,7 @@ function luuDriveTuR2(job) {
   for (var i = 0; i < kinds.length; i++) {
     // Id job goc co chu hoa (BG-...) con file R2 luu thuong: ha thuong
     // id trong URL, tranh endpoint tra 400 id/kind khong hop le.
-    var url = (base.replace(/kind=[a-z]+/i, 'kind=' + kinds[i][0]) + '&cb=' + Date.now())
+    var url = (base.replace(/kind=[a-z0-9]+/i, 'kind=' + kinds[i][0]) + '&cb=' + Date.now())
       .replace(/([?&]id=)([^&]+)/, function (m, p, v) {
         return p + encodeURIComponent(decodeURIComponent(v).toLowerCase());
       });
