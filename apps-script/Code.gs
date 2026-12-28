@@ -22,7 +22,7 @@ function dongBo() {
   for (var i = 1; i < values.length; i++) rowById[String(values[i][0])] = i + 1;
   data.jobs.forEach(function (job) {
     var bang = (job.rows || []).map(function (r) {
-      return r.cong_suat + '|' + r.ma + '|' + r.gia + '|' + (r.nguon || 'Tuấn sửa tay');
+      return r.cong_suat + '|' + r.ma + '|' + r.gia + '|' + (r.nguon || 'Tuấn sửa tay') + '|' + (r.anh || '');
     }).join('\n');
     var row = [job.id, job.danh_muc, job.thang, job.ngay_gia, job.nguon_gia,
       bang, job.status, job.drive_url || job.run_url || '',

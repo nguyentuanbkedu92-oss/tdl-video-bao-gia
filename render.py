@@ -8,10 +8,12 @@ Giong doc giong he lam video anh: edge-tts HoaiMy/NamMinh thu lai 3 lan,
 hong thi tu chuyen Piper tieng Viet chay ngay tren may GitHub (khong key, 0 dong).
 """
 import asyncio
+import io
 import json
 import os
 import subprocess
 import sys
+import urllib.request
 
 from PIL import Image, ImageDraw, ImageFont
 
@@ -62,6 +64,49 @@ def center(d, y, text, size, fill=WHITE, bold=True):
     d.text(((W - d.textlength(text, font=f)) / 2, y), text, font=f, fill=fill)
 
 
+_IMG_CACHE = {}
+
+
+def fetch_image(url):
+    """Tai anh san pham theo link trong bao gia; hong thi tra None, khong khoa video."""
+    url = str(url or "").strip()
+    if not url.startswith(("http://", "https://")):
+        return None
+    if url in _IMG_CACHE:
+        return _IMG_CACHE[url]
+    img = None
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            raw = resp.read(8 * 1024 * 1024)
+        img = Image.open(io.BytesIO(raw)).convert("RGB")
+        print(f"[anh] OK {url[:90]} {img.size}", flush=True)
+    except Exception as e:  # noqa: BLE001
+        print(f"[anh] hong, bo qua: {url[:90]} ({e})", flush=True)
+    _IMG_CACHE[url] = img
+    return img
+
+
+def paste_contain(base_img, src, box):
+    """Chen anh contain trong khung nen trang, khong cat anh."""
+    x0, y0, x1, y1 = box
+    d = ImageDraw.Draw(base_img)
+    d.rounded_rectangle([x0, y0, x1, y1], radius=12, fill=WHITE)
+    if src is None:
+        return
+    im = src.copy()
+    # Cat vien trang quanh san pham de anh hien to hon trong o nho
+    gray = im.convert("L").point(lambda p: 255 if p < 245 else 0)
+    bbox = gray.getbbox()
+    if bbox:
+        pad = 6
+        im = im.crop((max(0, bbox[0] - pad), max(0, bbox[1] - pad),
+                      min(im.width, bbox[2] + pad), min(im.height, bbox[3] + pad)))
+    im.thumbnail((x1 - x0 - 8, y1 - y0 - 8))
+    base_img.paste(im, (x0 + (x1 - x0 - im.width) // 2,
+                        y0 + (y1 - y0 - im.height) // 2))
+
+
 def make_slides(data, outdir):
     rows = data["rows"]
     slides = []
@@ -74,31 +119,50 @@ def make_slides(data, outdir):
     center(d, 385, f"Tháng {data['thang']}", 92, fill=ORANGE)
     center(d, 525, f"{len(rows)} mã phổ biến  •  {rows[0]['cong_suat']} – {rows[-1]['cong_suat']}",
            56, fill=LIGHT, bold=False)
-    center(d, 640, data.get("dong_nguon_gia", f"Giá bán đang hiện trên web  {data['nguon_gia']}"), 44, bold=False)
-    center(d, 760, "Xem bảng giá trên màn hình — cần mã nào chụp lại gửi Zalo",
-           46, fill=LIGHT, bold=False)
+    hero = fetch_image(data.get("anh_dai_dien") or
+                       next((r.get("anh") for r in rows if r.get("anh")), ""))
+    if hero is not None:
+        paste_contain(img, hero, [W // 2 - 330, 600, W // 2 + 330, 960])
+        d = ImageDraw.Draw(img)
+        center(d, 975, "Xem bảng giá trên màn hình — cần mã nào chụp lại gửi Zalo",
+               40, fill=LIGHT, bold=False)
+    else:
+        center(d, 640, data.get("dong_nguon_gia", f"Giá bán đang hiện trên web  {data['nguon_gia']}"), 44, bold=False)
+        center(d, 760, "Xem bảng giá trên màn hình — cần mã nào chụp lại gửi Zalo",
+               46, fill=LIGHT, bold=False)
     p = os.path.join(outdir, "slide1.png"); img.save(p); slides.append(p)
     img.save(os.path.join(outdir, "thumbnail.png"))
 
     pages = [rows[i:i + 5] for i in range(0, len(rows), 5)]
     for pi, page in enumerate(pages):
         img, d = base()
-        d.text((70, 150), f"{data['danh_muc']} {page[0]['cong_suat']} – {page[-1]['cong_suat']}",
+        d.text((70, 142), f"{data['danh_muc']} {page[0]['cong_suat']} – {page[-1]['cong_suat']}",
                font=font(62), fill=WHITE)
-        x0, x1, y = 70, W - 70, 258
-        d.rounded_rectangle([x0, y, x1, y + 78], radius=16, fill=ORANGE)
-        for cx, label in [(x0 + 40, "CÔNG SUẤT"), (x0 + 470, data.get("cot_ma", "MÃ NGUỒN")), (x1 - 430, "GIÁ BÁN")]:
-            d.text((cx, y + 14), label, font=font(42), fill=WHITE)
-        y += 92
+        x0, x1, y = 70, W - 70, 228
+        co_anh = any(r.get("anh") for r in page)
+        cot_cs = x0 + 230 if co_anh else x0 + 40
+        cot_ma = x0 + 620 if co_anh else x0 + 470
+        d.rounded_rectangle([x0, y, x1, y + 68], radius=16, fill=ORANGE)
+        headers = [(cot_cs, "CÔNG SUẤT"), (cot_ma, data.get("cot_ma", "MÃ NGUỒN")),
+                   (x1 - 430, "GIÁ BÁN")]
+        if co_anh:
+            headers.insert(0, (x0 + 40, "ẢNH"))
+        for cx, label in headers:
+            d.text((cx, y + 10), label, font=font(42), fill=WHITE)
+        y += 80
         for i, r in enumerate(page):
-            d.rounded_rectangle([x0, y, x1, y + 92], radius=14,
+            d.rounded_rectangle([x0, y, x1, y + 102], radius=14,
                                 fill=ROW_A if i % 2 == 0 else ROW_B)
-            d.text((x0 + 40, y + 20), r["cong_suat"], font=font(50), fill=DARK)
-            d.text((x0 + 470, y + 22), r["ma"], font=font(46), fill=DARK)
+            if co_anh:
+                paste_contain(img, fetch_image(r.get("anh")),
+                              [x0 + 10, y + 5, x0 + 212, y + 97])
+                d = ImageDraw.Draw(img)
+            d.text((cot_cs, y + 25), r["cong_suat"], font=font(50), fill=DARK)
+            d.text((cot_ma, y + 27), r["ma"], font=font(46), fill=DARK)
             f = font(54)
-            d.text((x1 - 40 - d.textlength(r["gia"], font=f), y + 16), r["gia"],
+            d.text((x1 - 40 - d.textlength(r["gia"], font=f), y + 21), r["gia"],
                    font=f, fill=ORANGE)
-            y += 104
+            y += 114
         note = (data.get("ghi_chu_trang1", "Chọn đúng dòng điện + điện áp ra theo chip LED, không chỉ nhìn công suất")
                 if pi == 0 else
                 data.get("ghi_chu_trang", "Kiểm tra tương thích + tồn kho trước khi đặt hàng"))
