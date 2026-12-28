@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Lay toi da 8 job cho tu hang doi TDL App, dung video, ghi trang thai ve.
+"""Lay toi da 32 job cho tu hang doi TDL App, dung video, ghi trang thai ve.
 
 Xac thuc bang OIDC token GitHub Actions (aud tdl-video-bao-gia), khong secret.
 Khong co job cho thi thoat 0, workflow khong loi.
@@ -73,9 +73,10 @@ def run_one(token):
 def main():
     token = oidc_token()
     done = 0
-    # Tao ca thang: xu ly tuan tu toi da 8 job trong mot luot, loi 1 job
+    # Tao ca thang: xu ly tuan tu toi da 32 job trong mot luot (4 video x
+    # 8 danh muc), loi 1 job
     # khong chan cac danh muc con lai.
-    for _ in range(8):
+    for _ in range(32):
         if not run_one(token):
             break
         done += 1
