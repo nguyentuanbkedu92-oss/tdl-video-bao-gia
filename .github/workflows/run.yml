@@ -44,7 +44,7 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Dung video tu hang doi TDL App
-        if: github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && github.event.schedule == '*/5 * * * *') || github.event_name == 'repository_dispatch'
+        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && github.event.schedule == '*/5 * * * *') || github.event_name == 'repository_dispatch'
         env:
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           OAUTH_CLIENT_ID: ${{ secrets.OAUTH_CLIENT_ID }}
