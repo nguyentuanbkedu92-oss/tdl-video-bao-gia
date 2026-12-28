@@ -11,7 +11,7 @@ on:
         default: "data/nguon-done-2027-01.json"
   schedule:
     - cron: "0 1 1 * *"
-    - cron: "*/15 * * * *"
+    - cron: "*/5 * * * *"
   repository_dispatch:
     types: [new-bao-gia]
 
@@ -44,7 +44,7 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Dung video tu hang doi TDL App
-        if: github.event_name == 'schedule' && github.event.schedule == '*/15 * * * *' || github.event_name == 'repository_dispatch'
+        if: github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && github.event.schedule == '*/5 * * * *') || github.event_name == 'repository_dispatch'
         env:
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           OAUTH_CLIENT_ID: ${{ secrets.OAUTH_CLIENT_ID }}
@@ -53,7 +53,7 @@ jobs:
         run: python queue_runner.py
 
       - name: Dung video bao gia
-        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && github.event.schedule == '0 1 1 * *')
+        if: github.event_name == 'schedule' && github.event.schedule == '0 1 1 * *'
         run: python render.py "${{ inputs.data_file || 'data/nguon-done-2027-01.json' }}"
 
       - name: Luu video dau ra
