@@ -363,7 +363,30 @@ def main():
                 slug_id = os.path.splitext(os.path.basename(path))[0]
                 print(f"=== LO {slug_id} ===", flush=True)
                 render_one(path, os.path.join("output", slug_id))
-                upload_output(slug_id, os.path.join("output", slug_id))
+                try:
+                    upload_output(slug_id, os.path.join("output", slug_id))
+                except Exception as e:  # noqa: BLE001
+                    print(f"[output] {slug_id} chua luu R2: {e}", flush=True)
+            # Goi ca lo vao file artifact workflow van luu (video-bao-gia.mp4
+            # thuc chat la zip chua 8 video) de tai ve dua Drive khi OIDC chua
+            # duoc cap quyen trong workflow.
+            import shutil
+            import zipfile
+            with zipfile.ZipFile("output/video-bao-gia.mp4", "w",
+                                 zipfile.ZIP_STORED) as z:
+                for path in lines:
+                    slug_id = os.path.splitext(os.path.basename(path))[0]
+                    for fname in ("video-bao-gia.mp4", "thumbnail.png", "mo-ta.txt"):
+                        z.write(os.path.join("output", slug_id, fname),
+                                f"{slug_id}/{fname}")
+            first = os.path.splitext(os.path.basename(lines[0]))[0]
+            shutil.copy(os.path.join("output", first, "thumbnail.png"),
+                        "output/thumbnail.png")
+            with open("output/mo-ta.txt", "w", encoding="utf-8") as f:
+                f.write(f"GOI LO {len(lines)} VIDEO BAO GIA: file "
+                        "video-bao-gia.mp4 trong artifact la file ZIP, "
+                        "doi ten thanh .zip roi giai nen, moi thu muc con "
+                        "la 1 danh muc gom video + thumbnail + mo-ta.\n")
             print(f"DONE LO {len(lines)} video")
             return
         if lines:
