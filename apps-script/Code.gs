@@ -4,6 +4,44 @@
 // Chi ghi gia ban cong khai; khong gia nhap/nha cung cap/chiet khau.
 var API = 'https://tdl-app.pages.dev/bao-gia-api?action=sheet-sync';
 
+// ===== Menu chay tay trong Sheet =====
+// Tai lai Sheet la thay menu "💰 Video báo giá" tren thanh menu.
+// Tuan tu bam duoc, khong can Muse: dong bo ngay, luu Drive + phan bo
+// ngay (cung ham dongBo: job Xong tu luu Drive, ghi kho, nap kenh),
+// mo ke hoach thang, mo huong dan.
+function onOpen() {
+  SpreadsheetApp.getUi()
+    .createMenu('💰 Video báo giá')
+    .addItem('Đồng bộ ngay', 'menuDongBoNgay')
+    .addItem('Lưu Drive + phân bổ ngay', 'menuLuuDrivePhanBoNgay')
+    .addSeparator()
+    .addItem('Mở kế hoạch tháng', 'menuMoKeHoachThang')
+    .addItem('Hướng dẫn', 'menuMoHuongDan')
+    .addToUi();
+}
+
+function menuDongBoNgay() {
+  dongBo();
+  SpreadsheetApp.getUi().alert('Đã đồng bộ xong. Job mới từ app đã ghi vào tab HANG_DOI.');
+}
+
+function menuLuuDrivePhanBoNgay() {
+  dongBo();
+  SpreadsheetApp.getUi().alert('Đã chạy lưu Drive + phân bổ. Video Xong đã tự lưu Drive, ghi tab VIDEO_DA_DUNG và nạp kênh theo loại đèn (chống trùng).');
+}
+
+function menuMoKeHoachThang() {
+  var sh = SpreadsheetApp.getActive().getSheetByName('KE_HOACH_THANG');
+  if (sh) SpreadsheetApp.getActive().setActiveSheet(sh);
+  else SpreadsheetApp.getUi().alert('Chưa có tab KE_HOACH_THANG.');
+}
+
+function menuMoHuongDan() {
+  var sh = SpreadsheetApp.getActive().getSheetByName('HUONG_DAN');
+  if (sh) SpreadsheetApp.getActive().setActiveSheet(sh);
+  else SpreadsheetApp.getUi().alert('Chưa có tab HUONG_DAN.');
+}
+
 function caiDongBo() {
   ScriptApp.getProjectTriggers().forEach(function (t) {
     if (t.getHandlerFunction() === 'dongBo') ScriptApp.deleteTrigger(t);
