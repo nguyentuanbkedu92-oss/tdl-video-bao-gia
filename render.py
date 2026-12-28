@@ -66,11 +66,15 @@ def make_slides(data, outdir):
     rows = data["rows"]
     slides = []
     img, d = base()
-    center(d, 240, f"BẢNG GIÁ {data['danh_muc'].upper()}", 118)
+    title = f"BẢNG GIÁ {data['danh_muc'].upper()}"
+    size = 118
+    while size > 56 and d.textlength(title, font=font(size)) > W - 140:
+        size -= 6
+    center(d, 240, title, size)
     center(d, 385, f"Tháng {data['thang']}", 92, fill=ORANGE)
     center(d, 525, f"{len(rows)} mã phổ biến  •  {rows[0]['cong_suat']} – {rows[-1]['cong_suat']}",
            56, fill=LIGHT, bold=False)
-    center(d, 640, f"Giá bán đang hiện trên web  {data['nguon_gia']}", 44, bold=False)
+    center(d, 640, data.get("dong_nguon_gia", f"Giá bán đang hiện trên web  {data['nguon_gia']}"), 44, bold=False)
     center(d, 760, "Xem bảng giá trên màn hình — cần mã nào chụp lại gửi Zalo",
            46, fill=LIGHT, bold=False)
     p = os.path.join(outdir, "slide1.png"); img.save(p); slides.append(p)
@@ -83,7 +87,7 @@ def make_slides(data, outdir):
                font=font(62), fill=WHITE)
         x0, x1, y = 70, W - 70, 258
         d.rounded_rectangle([x0, y, x1, y + 78], radius=16, fill=ORANGE)
-        for cx, label in [(x0 + 40, "CÔNG SUẤT"), (x0 + 470, "MÃ NGUỒN"), (x1 - 430, "GIÁ BÁN")]:
+        for cx, label in [(x0 + 40, "CÔNG SUẤT"), (x0 + 470, data.get("cot_ma", "MÃ NGUỒN")), (x1 - 430, "GIÁ BÁN")]:
             d.text((cx, y + 14), label, font=font(42), fill=WHITE)
         y += 92
         for i, r in enumerate(page):
@@ -95,15 +99,15 @@ def make_slides(data, outdir):
             d.text((x1 - 40 - d.textlength(r["gia"], font=f), y + 16), r["gia"],
                    font=f, fill=ORANGE)
             y += 104
-        note = ("Chọn đúng dòng điện + điện áp ra theo chip LED, không chỉ nhìn công suất"
+        note = (data.get("ghi_chu_trang1", "Chọn đúng dòng điện + điện áp ra theo chip LED, không chỉ nhìn công suất")
                 if pi == 0 else
-                "Kiểm tra tương thích + tồn kho trước khi đặt hàng")
+                data.get("ghi_chu_trang", "Kiểm tra tương thích + tồn kho trước khi đặt hàng"))
         center(d, y + 18, note, 40, fill=LIGHT, bold=False)
         p = os.path.join(outdir, f"slide{pi + 2}.png"); img.save(p); slides.append(p)
 
     img, d = base()
     center(d, 210, "CHỐT GIÁ NHANH QUA ZALO", 84)
-    lines = [f"Giá bán hiện trên web ngày {data['ngay_gia']}",
+    lines = [data.get("dong_gia_chot", f"Giá bán hiện trên web ngày {data['ngay_gia']}"),
              "Mua số lượng / mua sỉ: nhắn Zalo để báo giá riêng",
              "Kiểm tra tồn kho + tương thích dòng/áp trước khi chốt"]
     y = 380
@@ -193,6 +197,11 @@ def generic_scripts(data, n_slides):
 
 def main():
     data_file = sys.argv[1] if len(sys.argv) > 1 else "data/nguon-done-2027-01.json"
+    # Push/lich thang dung file mac dinh: data/current.txt chi dinh job moi nhat
+    if data_file == "data/nguon-done-2027-01.json" and os.path.exists("data/current.txt"):
+        pointer = open("data/current.txt", encoding="utf-8").read().strip()
+        if pointer and os.path.exists(pointer):
+            data_file = pointer
     with open(data_file, encoding="utf-8") as f:
         data = json.load(f)
     if not data.get("tieu_de_video"):
@@ -229,7 +238,7 @@ def main():
               if "piper" in voices_used else "")
     bang = "\n".join(f"- {r['cong_suat']} {r['ma']}: {r['gia']}" for r in data["rows"])
     mo_ta = (f"Báo giá {data['danh_muc']} tháng {data['thang']} tại Thành Đạt LED.\n"
-             f"Giá bán hiện trên web {data['nguon_gia']} ngày {data['ngay_gia']}.\n\n"
+             + data.get("dong_nguon_mo_ta", f"Giá bán hiện trên web {data['nguon_gia']} ngày {data['ngay_gia']}.") + "\n\n"
              f"BẢNG GIÁ ĐẦY ĐỦ:\n{bang}\n\n"
              f"Mua số lượng/mua sỉ nhắn Zalo {ZALO} để báo giá riêng và kiểm tra tồn kho. "
              "Kiểm tra tương thích thông số trước khi đặt hàng.")
