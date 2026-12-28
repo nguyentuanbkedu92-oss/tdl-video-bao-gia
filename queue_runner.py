@@ -30,6 +30,7 @@ def api(action, payload, token):
     req = urllib.request.Request(
         API, data=json.dumps({"action": action, **payload}).encode(),
         headers={"content-type": "application/json",
+                 "User-Agent": "tdl-video-bao-gia-queue/1.0",
                  "Authorization": "Bearer " + token}, method="POST")
     with urllib.request.urlopen(req, timeout=60) as r:
         return json.load(r)

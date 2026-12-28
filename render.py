@@ -286,6 +286,7 @@ def upload_output(slug_id, outdir):
                 "https://tdl-app.pages.dev/bao-gia-api?action=upload-output"
                 f"&id={slug_id}&kind={kind}", data=body, method="POST",
                 headers={"Authorization": "Bearer " + oidc,
+                         "User-Agent": "tdl-video-bao-gia-queue/1.0",
                          "content-type": "application/octet-stream"})
             with urllib.request.urlopen(req, timeout=120) as r:
                 print(f"[output] {slug_id}.{kind}: {r.read().decode()[:200]}",
