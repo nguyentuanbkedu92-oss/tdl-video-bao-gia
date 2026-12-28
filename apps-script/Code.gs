@@ -191,7 +191,7 @@ function luuDriveTuR2(job) {
 // Bao app da luu Drive + ghi kho xong de app xoa ban tam R2 (0 phi dung
 // luong). Xac thuc bang Google ID token cua chu tai khoan; loi xac nhan
 // khong lam hong viec luu Drive, lan dong bo sau thu lai.
-function xacNhanDaLuuDrive(job, driveUrl) {
+function xacNhanDaLuuDrive(job, driveUrl, info) {
   // Ghi ket qua THAT vao ghi chu HANG_DOI (qua job._thong_bao), khong
   // nuot loi: xoa duoc R2 thi ghi da xoa, khong thi ghi HTTP + ly do API
   // tra ve de lan dong bo sau thu lai va Tuan/Muse thay ro diem ket.
@@ -200,7 +200,8 @@ function xacNhanDaLuuDrive(job, driveUrl) {
     var res = UrlFetchApp.fetch('https://tdl-app.pages.dev/bao-gia-api', {
       method: 'post', contentType: 'application/json', muteHttpExceptions: true,
       headers: { Authorization: 'Bearer ' + ScriptApp.getIdentityToken() },
-      payload: JSON.stringify({ action: 'confirm-drive-saved', id: job.id, drive_url: driveUrl })
+      payload: JSON.stringify(Object.assign({ action: 'confirm-drive-saved',
+        id: job.id, drive_url: driveUrl }, info || {}))
     });
     var code = res.getResponseCode();
     var body = String(res.getContentText() || '').slice(0, 200);
@@ -226,7 +227,12 @@ function napKhoVaPhanBo(job) {
   for (var r = 1; r < rows.length; r++) {
     if (String(rows[r][3]) === String(job.id) && rows[r][6]) {
       job._thong_bao = 'Đã lưu Drive + ghi kho từ trước (' + rows[r][9] + '), không ghi trùng.';
-      xacNhanDaLuuDrive(job, String(rows[r][6]));
+      var mTrung = String(rows[r][12] || '').match(/TRÙNG mã[^:]*:\s*([^—]+)/);
+      var mapCu = MAP_LOAI_DEN[job.danh_muc] || [job.danh_muc, ''];
+      xacNhanDaLuuDrive(job, String(rows[r][6]), {
+        kenh_dich: mapCu[1] ? mapCu[1].replace(/_Dai$/, '') : '',
+        trang_thai_nap_kenh: String(rows[r][9] || ''),
+        ly_do_trung_ma: mTrung ? mTrung[1].trim() : '' });
       return String(rows[r][6]);
     }
   }
@@ -241,7 +247,9 @@ function napKhoVaPhanBo(job) {
   for (var i = 1; i < rows.length; i++) {
     if (String(rows[i][0]) === id) {
       job._thong_bao = 'Đã có trong kho VIDEO_DA_DUNG (ID Drive trùng), không ghi/nạp trùng.';
-      xacNhanDaLuuDrive(job, driveUrl);
+      xacNhanDaLuuDrive(job, driveUrl, {
+        kenh_dich: (MAP_LOAI_DEN[job.danh_muc] || ['', ''])[1].replace(/_Dai$/, ''),
+        trang_thai_nap_kenh: String(rows[i][9] || '') });
       return driveUrl;
     }
   }
@@ -279,12 +287,15 @@ function napKhoVaPhanBo(job) {
     job._thong_bao = 'Đã lưu Drive + ghi kho, nhưng TRÙNG mã ' + maTrung.join(', ') +
       ' với video ' + job.danh_muc + ' tháng ' + job.thang +
       ' đã xếp kênh nên không nạp kênh trùng.';
-    xacNhanDaLuuDrive(job, driveUrl);
+    xacNhanDaLuuDrive(job, driveUrl, {
+      kenh_dich: map[1] ? map[1].replace(/_Dai$/, '') : '',
+      trang_thai_nap_kenh: 'Khong_day_trung', ly_do_trung_ma: maTrung.join(', ') });
     return driveUrl;
   }
   if (!map[1]) {
     job._thong_bao = 'Đã lưu Drive + ghi kho, chờ gán kênh.';
-    xacNhanDaLuuDrive(job, driveUrl);
+    xacNhanDaLuuDrive(job, driveUrl, { kenh_dich: '',
+      trang_thai_nap_kenh: 'Cho_gan_kenh' });
     return driveUrl;
   }
   var yt = SpreadsheetApp.openById(YOUTUBE_HE1_ID).getSheetByName('NGUON_DAI');
@@ -299,6 +310,7 @@ function napKhoVaPhanBo(job) {
   }
   job._thong_bao = 'Đã lưu Drive + ghi kho + nạp NGUON_DAI ' + map[1] +
     ' (kênh tự lấy theo khung).';
-  xacNhanDaLuuDrive(job, driveUrl);
+  xacNhanDaLuuDrive(job, driveUrl, {
+    kenh_dich: map[1].replace(/_Dai$/, ''), trang_thai_nap_kenh: 'Da_phan_bo' });
   return driveUrl;
 }
