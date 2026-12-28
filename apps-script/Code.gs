@@ -140,12 +140,21 @@ function luuDriveTuR2(job) {
   var files = {};
   var loi = [];
   for (var i = 0; i < kinds.length; i++) {
-    var url = base.replace(/kind=[a-z]+/, 'kind=' + kinds[i][0]);
+    // Id job goc co chu hoa (BG-...) con file R2 luu thuong: ha thuong
+    // id trong URL, tranh endpoint tra 400 id/kind khong hop le.
+    var url = base.replace(/kind=[a-z]+/i, 'kind=' + kinds[i][0])
+      .replace(/([?&]id=)([^&]+)/, function (m, p, v) {
+        return p + encodeURIComponent(decodeURIComponent(v).toLowerCase());
+      });
     var res = UrlFetchApp.fetch(url, { muteHttpExceptions: true,
-      followRedirects: true,
+      followRedirects: true, validateHttpsCertificates: true,
       headers: { 'User-Agent': 'Mozilla/5.0 TDL-Video-Bao-Gia' } });
     var code = res.getResponseCode();
-    if (code !== 200) { loi.push(kinds[i][0] + ' HTTP ' + code); continue; }
+    if (code !== 200) {
+      loi.push(kinds[i][0] + ' HTTP ' + code + ' ' +
+        String(res.getContentText() || '').slice(0, 120));
+      continue;
+    }
     files[kinds[i][0]] = luuFileDrive(folder, kinds[i][1], res.getBlob());
   }
   // mp4 la bat buoc; png/txt thieu van ghi kho, ghi ro loi de kiem tra.
