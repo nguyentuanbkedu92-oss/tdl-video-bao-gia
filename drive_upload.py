@@ -3,7 +3,7 @@
 
 Dung OAuth cua tai khoan Drive Tuan (secrets OAUTH_CLIENT_ID,
 OAUTH_CLIENT_SECRET, OAUTH_REFRESH_TOKEN trong GitHub repo).
-Thu muc: Video dau ra/Video Bao Gia/<danh muc>-<thang>/
+Thu muc: Video dau ra/Video Bao Gia/<nam-thang>/<danh muc>/ (gom theo thang)
 Tra link Drive file MP4, hoac None neu chua co secret.
 """
 import os
@@ -62,7 +62,11 @@ def upload_video(job, outdir="output"):
         return None
     root = _folder(service, "Video đầu ra", "root")
     bao_gia = _folder(service, "Video Báo Giá", root)
-    dest = _folder(service, f"{job['danh_muc']}-{job['thang'].replace('/', '-')}", bao_gia)
+    thang = str(job['thang']).strip()
+    m = thang.split('/')
+    thang_folder = f"{m[1]}-{int(m[0]):02d}" if len(m) == 2 else thang.replace('/', '-')
+    month_dir = _folder(service, thang_folder, bao_gia)
+    dest = _folder(service, job['danh_muc'], month_dir)
     base = slug(f"bao-gia-{job['danh_muc']}-thang-{job['thang']}")
     link = _upload(service, os.path.join(outdir, "video-bao-gia.mp4"),
                    base + ".mp4", dest, "video/mp4")
