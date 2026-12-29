@@ -54,11 +54,18 @@ def run_one(token):
         print(f"LOI job {job['id']}: {e}")
         return True
     # Luu dau ra len R2 app truoc (khong can secret), Drive la ban chinh.
+    # BG-LUOI-GON: upload R2 loi thi KHONG bao Xong (Apps Script se duoi
+    # theo link output 404, khong bao gio luu duoc Drive). Bao Loi ro
+    # nguyen nhan de app hien dung va job duoc dung lai co kiem soat.
     try:
         from render import upload_output
         upload_output(job["id"].lower(), "output")
-    except Exception as e:
-        print(f"[output] {e}")
+    except Exception as e:  # noqa: BLE001
+        api("update", {"id": job["id"], "status": "Lỗi", "run_url": RUN_URL,
+                       "note": f"Dung xong nhung luu R2 loi, chua luu Drive: {e}"[:300]},
+            token)
+        print(f"LOI job {job['id']}: luu R2 loi: {e}")
+        return True
     r2_url = ("https://tdl-app.pages.dev/bao-gia-api?action=output&id="
               + job["id"].lower() + "&kind=mp4")
     # Drive do Apps Script trong Sheet tu luu bang quyen Tuan (DriveApp),
