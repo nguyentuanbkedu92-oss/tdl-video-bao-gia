@@ -47,7 +47,11 @@ def run_one(token):
     with open("data/job.json", "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False)
     try:
-        subprocess.run([sys.executable, "render.py", "data/job.json"], check=True)
+        # Bo GITHUB_EVENT_NAME=schedule khoi env con: render.py dung bien
+        # nay de nhan lich thang, job hang doi phai dung thang job.json.
+        env = {**os.environ, "GITHUB_EVENT_NAME": "queue"}
+        subprocess.run([sys.executable, "render.py", "data/job.json"],
+                       check=True, env=env)
     except Exception as e:  # noqa: BLE001
         api("update", {"id": job["id"], "status": "Lỗi", "run_url": RUN_URL,
                        "note": f"Dung video loi: {e}"[:300]}, token)

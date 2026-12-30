@@ -378,7 +378,13 @@ def main():
     # thay vi dung lai lo cu, tu tao ca thang (2 video/danh muc, SKU chu
     # luc, cong tac trong app) roi dung tuan tu hang doi. Khong can sua
     # workflow/secret, xac thuc OIDC nhu queue runner.
-    if os.environ.get("GITHUB_EVENT_NAME") == "schedule":
+    # Chi lich thang (workflow goi render.py voi file mac dinh) moi tu
+    # tao ca thang. queue_runner goi render.py data/job.json trong cung
+    # luot schedule */5: neu khong phan biet, render se goi de quy
+    # auto_month/queue_runner thay vi dung job, output khong ton tai
+    # (loi "No such file output/video-bao-gia.mp4" 29-30/12/2026).
+    _arg = sys.argv[1] if len(sys.argv) > 1 else ""
+    if os.environ.get("GITHUB_EVENT_NAME") == "schedule" and not _arg.endswith("job.json"):
         subprocess.run([sys.executable, "auto_month.py"], check=True)
         subprocess.run([sys.executable, "queue_runner.py"], check=True)
         return
